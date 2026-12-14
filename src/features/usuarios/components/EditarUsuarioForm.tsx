@@ -10,7 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/shared/components/ui/select";
-import { useAvatarUpload } from "@/shared/hooks/use-avatar";
+import { useImageUpload } from "@/shared/hooks/use-image-upload";
 import { useProfile } from "@/shared/hooks/use-profile";
 import type { Profile, UserRole } from "@/shared/types";
 import { Loader2, Upload, X } from "lucide-react";
@@ -56,7 +56,7 @@ const roles: { value: FormData["role"]; label: string; developerOnly?: boolean }
 export function EditarUsuarioForm({ usuario, onSuccess }: Props) {
   const { profile } = useProfile();
   const isDeveloper = profile?.role === "developer";
-  const { upload, isUploading } = useAvatarUpload();
+  const { upload, isUploading } = useImageUpload();
   const { mutate: atualizar, isPending } = useAtualizarUsuario(
     usuario.id,
     onSuccess,

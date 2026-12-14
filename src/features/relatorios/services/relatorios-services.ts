@@ -20,7 +20,11 @@ export async function getRelatorioGeral() {
   const laudosCountQuery = supabase
     .from("laudos")
     .select("*", { count: "exact", head: true });
-  const laudosPacientesQuery = supabase.from("laudos").select("paciente_id");
+  // Conta no banco (inner join) em vez de baixar os laudos: o PostgREST
+  // devolve no máximo 1000 linhas por consulta.
+  const pacientesComLaudoCountQuery = supabase
+    .from("pacientes")
+    .select("id, laudos!inner(id)", { count: "exact", head: true });
   const rdCountQuery = supabase
     .from("laudos")
     .select("*", { count: "exact", head: true })
@@ -29,24 +33,23 @@ export async function getRelatorioGeral() {
   if (organizationId) {
     pacientesCountQuery.eq("organization_id", organizationId);
     laudosCountQuery.eq("organization_id", organizationId);
-    laudosPacientesQuery.eq("organization_id", organizationId);
+    pacientesComLaudoCountQuery.eq("organization_id", organizationId);
     rdCountQuery.eq("organization_id", organizationId);
   }
 
   const [
     { count: totalPacientes },
     { count: totalLaudos },
-    laudosData,
+    { count: totalComLaudo },
     { count: totalComRD },
   ] = await Promise.all([
     pacientesCountQuery,
     laudosCountQuery,
-    laudosPacientesQuery,
+    pacientesComLaudoCountQuery,
     rdCountQuery,
   ]);
 
-  const idsComLaudo = new Set(laudosData.data?.map((l) => l.paciente_id) ?? []);
-  const totalPendentes = (totalPacientes ?? 0) - idsComLaudo.size;
+  const totalPendentes = (totalPacientes ?? 0) - (totalComLaudo ?? 0);
 
   return {
     totalPacientes: totalPacientes ?? 0,

@@ -2,7 +2,7 @@
 
 import { Button } from "@/shared/components/ui/button";
 import { Input } from "@/shared/components/ui/input";
-import { resetPassword } from "@/features/esqueci-senha/actions/resetPassword";
+import { resetPassword } from "@/features/esqueci-senha/actions/reset-password";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeft, CheckCircle, Loader2, Mail } from "lucide-react";
 import { useState } from "react";

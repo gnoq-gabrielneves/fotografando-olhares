@@ -1,4 +1,5 @@
 export const queryKeys = {
+  currentUser: ["current-user"] as const,
   profile: {
     all: ["profile"] as const,
     byId: (id: string) => ["profile", id] as const,

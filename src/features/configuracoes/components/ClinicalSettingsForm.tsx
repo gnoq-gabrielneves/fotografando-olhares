@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { Building2, ImageUp, Loader2, Save, X } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import { Input } from "@/shared/components/ui/input";
-import { useAvatarUpload } from "@/shared/hooks/use-avatar";
+import { useImageUpload } from "@/shared/hooks/use-image-upload";
 import { toast } from "sonner";
 import {
   useClinicalSettings,
@@ -34,7 +34,7 @@ const labelClass = "text-xs font-medium text-slate-500";
 export function ClinicalSettingsForm() {
   const { data, isLoading } = useClinicalSettings();
   const { mutate, isPending } = useSalvarClinicalSettings();
-  const { upload, isUploading } = useAvatarUpload({
+  const { upload, isUploading } = useImageUpload({
     folder: "clinical-logos",
     maxWidth: 600,
   });

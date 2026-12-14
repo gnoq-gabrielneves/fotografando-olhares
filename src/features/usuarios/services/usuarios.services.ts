@@ -1,12 +1,13 @@
 "use server";
 import { logActivityServer } from "@/shared/lib/activity/log-activity-server";
+import { requireRole, type RoleProfile } from "@/shared/lib/auth/require-role";
 import {
   getOrganizationIdFromRecord,
   withOrganizationId,
 } from "@/shared/lib/organization/scope";
-import { createClient } from "@/shared/lib/supabase/server";
+import { createAdminClient, type AdminClient } from "@/shared/lib/supabase/admin";
+import { isMissingTable } from "@/shared/lib/supabase/errors";
 import type { UserRole } from "@/shared/types";
-import { createClient as createAdminClient } from "@supabase/supabase-js";
 
 type CriarUsuarioInput = {
   full_name: string;
@@ -17,10 +18,7 @@ type CriarUsuarioInput = {
   avatar_url?: string;
 };
 
-type AdminProfile = {
-  role?: UserRole | null;
-  organization_id?: string | null;
-};
+export type AtualizarUsuarioInput = Partial<CriarUsuarioInput>;
 
 export type OrganizacaoOpcao = {
   id: string;
@@ -28,38 +26,21 @@ export type OrganizacaoOpcao = {
   slug: string;
 };
 
-function getAdminClient() {
-  return createAdminClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
-  );
+const ADMIN_ROLES: readonly UserRole[] = ["admin", "developer"];
+
+function requireAdmin() {
+  return requireRole(ADMIN_ROLES);
 }
 
-async function verificarAdmin() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) throw new Error("Não autenticado");
-
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("*")
-    .eq("id", user.id)
-    .single();
-
-  const adminProfile = profile as AdminProfile | null;
-  if (adminProfile?.role !== "admin" && adminProfile?.role !== "developer") {
-    throw new Error("Sem permissão");
-  }
-  return { supabase, user, profile: adminProfile };
+function isDeveloper(profile: RoleProfile) {
+  return profile.role === "developer";
 }
 
 export async function criarUsuario(input: CriarUsuarioInput) {
-  const { profile } = await verificarAdmin();
-  const admin = getAdminClient();
+  const { user: currentUser, profile } = await requireAdmin();
   assertPodeAtribuirRole(profile, input.role);
   const organizationId = getTargetOrganizationId(profile, input.organization_id);
+  const admin = createAdminClient();
 
   const { data, error } = await admin.auth.admin.createUser({
     email: input.email,
@@ -85,35 +66,28 @@ export async function criarUsuario(input: CriarUsuarioInput) {
 
   if (profileError) throw new Error(profileError.message);
 
-  const supabase = await createClient();
-  const { data: { user: currentUser } } = await supabase.auth.getUser();
-  if (currentUser) {
-    await logActivityServer({
-      user_id: currentUser.id,
-      action: "usuario_criado",
-      entity_type: "usuario",
-      entity_id: data.user.id,
-      description: `criou o usuário ${input.full_name} (${input.role})`,
-      organization_id: organizationId,
-    });
-  }
+  await logActivityServer({
+    user_id: currentUser.id,
+    action: "usuario_criado",
+    entity_type: "usuario",
+    entity_id: data.user.id,
+    description: `criou o usuário ${input.full_name} (${input.role})`,
+    organization_id: organizationId,
+  });
 
   return data.user;
 }
 
 export async function listarUsuarios(selectedOrganizationId?: string) {
-  const { supabase, profile } = await verificarAdmin();
-  const organizationId =
-    profile?.role === "developer"
-      ? selectedOrganizationId || getOrganizationIdFromRecord(profile)
-      : getOrganizationIdFromRecord(profile);
+  const { supabase, profile } = await requireAdmin();
+  const organizationId = getTargetOrganizationId(profile, selectedOrganizationId);
 
   let query = supabase
     .from("profiles")
     .select("*")
     .order("created_at", { ascending: false });
 
-  if (profile?.role === "developer" && organizationId) {
+  if (isDeveloper(profile) && organizationId) {
     query = query.or(`organization_id.eq.${organizationId},role.eq.developer`);
   } else if (organizationId) {
     query = query.eq("organization_id", organizationId);
@@ -126,39 +100,27 @@ export async function listarUsuarios(selectedOrganizationId?: string) {
 }
 
 export async function excluirUsuario(id: string) {
-  const { user, profile } = await verificarAdmin();
-  if (user.id === id)
-    throw new Error("Você não pode excluir sua própria conta");
+  const { user, profile } = await requireAdmin();
+  if (user.id === id) throw new Error("Você não pode excluir sua própria conta");
 
-  const admin = getAdminClient();
+  const admin = createAdminClient();
   await assertUsuarioNaMesmaOrganizacao(admin, id, profile);
 
   const { error } = await admin.auth.admin.deleteUser(id);
   if (error) throw new Error(error.message);
 }
 
-export async function atualizarUsuario(
-  id: string,
-  input: {
-    full_name?: string;
-    email?: string;
-    password?: string;
-    role?: UserRole;
-    organization_id?: string;
-    avatar_url?: string;
-  },
-) {
-  const { profile } = await verificarAdmin();
-  const admin = getAdminClient();
+export async function atualizarUsuario(id: string, input: AtualizarUsuarioInput) {
+  const { profile } = await requireAdmin();
+  const admin = createAdminClient();
   await assertUsuarioNaMesmaOrganizacao(admin, id, profile);
   if (input.role) assertPodeAtribuirRole(profile, input.role);
 
   if (input.email || input.password) {
-    const authUpdate: { email?: string; password?: string } = {};
-    if (input.email) authUpdate.email = input.email;
-    if (input.password) authUpdate.password = input.password;
-
-    const { error } = await admin.auth.admin.updateUserById(id, authUpdate);
+    const { error } = await admin.auth.admin.updateUserById(id, {
+      email: input.email || undefined,
+      password: input.password || undefined,
+    });
     if (error) throw new Error(error.message);
   }
 
@@ -176,19 +138,16 @@ export async function atualizarUsuario(
 }
 
 export async function listarOrganizacoes(): Promise<OrganizacaoOpcao[]> {
-  const { profile } = await verificarAdmin();
-  if (profile?.role !== "developer") return [];
+  const { profile } = await requireAdmin();
+  if (!isDeveloper(profile)) return [];
 
-  const admin = getAdminClient();
-  const { data, error } = await admin
+  const { data, error } = await createAdminClient()
     .from("organizations")
     .select("id, name, slug")
     .order("name");
 
   if (error) {
-    if (error.code === "42P01" || error.message.includes("does not exist")) {
-      return [];
-    }
+    if (isMissingTable(error)) return [];
     throw new Error(error.message);
   }
 
@@ -196,41 +155,38 @@ export async function listarOrganizacoes(): Promise<OrganizacaoOpcao[]> {
 }
 
 async function assertUsuarioNaMesmaOrganizacao(
-  admin: ReturnType<typeof getAdminClient>,
+  admin: AdminClient,
   userId: string,
-  adminProfile: AdminProfile | null,
+  adminProfile: RoleProfile,
 ) {
   const organizationId = getOrganizationIdFromRecord(adminProfile);
-  if (adminProfile?.role === "developer" || !organizationId) return;
+  if (isDeveloper(adminProfile) || !organizationId) return;
 
   const { data, error } = await admin
     .from("profiles")
-    .select("*")
+    .select("organization_id")
     .eq("id", userId)
     .maybeSingle();
 
   if (error) throw new Error(error.message);
 
-  const targetOrganizationId = getOrganizationIdFromRecord(
-    data as AdminProfile | null,
-  );
-
-  if (targetOrganizationId !== organizationId) {
+  if (getOrganizationIdFromRecord(data) !== organizationId) {
     throw new Error("Usuário não pertence à sua organização");
   }
 }
 
-function assertPodeAtribuirRole(profile: AdminProfile | null, role: UserRole) {
-  if (role === "developer" && profile?.role !== "developer") {
+function assertPodeAtribuirRole(profile: RoleProfile, role: UserRole) {
+  if (role === "developer" && !isDeveloper(profile)) {
     throw new Error("Apenas desenvolvedores podem atribuir esse nível de acesso");
   }
 }
 
+/** Desenvolvedores escolhem a organização; os demais ficam presos à própria. */
 function getTargetOrganizationId(
-  profile: AdminProfile | null,
+  profile: RoleProfile,
   requestedOrganizationId?: string,
 ) {
-  if (profile?.role === "developer") {
+  if (isDeveloper(profile)) {
     return requestedOrganizationId || getOrganizationIdFromRecord(profile);
   }
 

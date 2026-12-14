@@ -1,6 +1,10 @@
 import { logActivity } from "@/shared/lib/activity/log-activity";
 import { getCurrentOrganizationId } from "@/shared/lib/organization/current-client";
-import { withOrganizationId } from "@/shared/lib/organization/scope";
+import {
+  scopeToOrganization,
+  withOrganizationId,
+} from "@/shared/lib/organization/scope";
+import { requireUser } from "@/shared/lib/supabase/auth";
 import { createClient } from "@/shared/lib/supabase/client";
 import type {
   DocumentoClinicoTabela,
@@ -26,13 +30,15 @@ export type DocumentoPacienteOpcao = {
   endereco: string | null;
 };
 
+const MAX_PACIENTES_OPCOES = 200;
+
 export async function listarDocumentosClinicos(): Promise<
   DocumentoClinicoTabela[]
 > {
   const supabase = createClient();
   const organizationId = await getCurrentOrganizationId();
 
-  let query = supabase
+  const query = supabase
     .from("clinical_documents")
     .select(
       `
@@ -43,11 +49,7 @@ export async function listarDocumentosClinicos(): Promise<
     )
     .order("created_at", { ascending: false });
 
-  if (organizationId) {
-    query = query.eq("organization_id", organizationId);
-  }
-
-  const { data, error } = await query;
+  const { data, error } = await scopeToOrganization(query, organizationId);
   if (error) throw new Error(error.message);
 
   return (data ?? []) as unknown as DocumentoClinicoTabela[];
@@ -59,16 +61,14 @@ export async function listarPacientesParaDocumento(): Promise<
   const supabase = createClient();
   const organizationId = await getCurrentOrganizationId();
 
-  let query = supabase
+  const query = supabase
     .from("pacientes")
     .select("id, nome_completo, data_nascimento, sexo, nome_mae, telefone, endereco")
     .order("nome_completo", { ascending: true });
 
-  if (organizationId) {
-    query = query.eq("organization_id", organizationId);
-  }
-
-  const { data, error } = await query.limit(200);
+  const { data, error } = await scopeToOrganization(query, organizationId).limit(
+    MAX_PACIENTES_OPCOES,
+  );
   if (error) throw new Error(error.message);
 
   return data ?? [];
@@ -76,25 +76,21 @@ export async function listarPacientesParaDocumento(): Promise<
 
 export async function criarDocumentoClinico(input: NovoDocumentoInput) {
   const supabase = createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) throw new Error("Não autenticado");
+  const user = await requireUser(supabase);
 
   const organizationId = await getCurrentOrganizationId();
   if (!organizationId) throw new Error("Organização não encontrada");
 
   const title = input.title.trim();
   const content = input.content.trim();
+  if (!title) throw new Error("Informe o título do documento");
+  if (!content) throw new Error("Informe o conteúdo do documento");
+
   const { data: settings } = await supabase
     .from("clinical_settings")
     .select("*")
     .eq("organization_id", organizationId)
     .maybeSingle();
-
-  if (!title) throw new Error("Informe o título do documento");
-  if (!content) throw new Error("Informe o conteúdo do documento");
 
   const { data, error } = await supabase
     .from("clinical_documents")
@@ -138,11 +134,7 @@ export async function criarDocumentoClinico(input: NovoDocumentoInput) {
 
 export async function excluirDocumentoClinico(documentoId: string) {
   const supabase = createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) throw new Error("Não autenticado");
+  const user = await requireUser(supabase);
 
   const organizationId = await getCurrentOrganizationId();
   if (!organizationId) throw new Error("Organização não encontrada");

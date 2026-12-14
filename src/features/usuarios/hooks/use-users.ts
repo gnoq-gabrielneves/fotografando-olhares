@@ -4,6 +4,7 @@ import {
   excluirUsuario,
   listarOrganizacoes,
   listarUsuarios,
+  type AtualizarUsuarioInput,
 } from "@/features/usuarios/services/usuarios.services";
 import { useProfile } from "@/shared/hooks/use-profile";
 import { getOrganizationOverrideId } from "@/shared/lib/organization/current-client";
@@ -68,7 +69,7 @@ export function useAtualizarUsuario(id: string, onSuccess?: () => void) {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (input: Parameters<typeof atualizarUsuario>[1]) =>
+    mutationFn: (input: AtualizarUsuarioInput) =>
       atualizarUsuario(id, input),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.usuarios.all });
