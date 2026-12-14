@@ -5,7 +5,14 @@ import {
   withOrganizationId,
 } from "@/shared/lib/organization/scope";
 import { createClient } from "@/shared/lib/supabase/client";
-import { PacienteStatusOperacional, PacienteTabela, ResultadoRD } from "@/shared/types";
+import { statusAposLaudo } from "@/features/laudos/lib/laudo-clinico";
+import {
+  ClassificacaoRDOlho,
+  CondutaLaudo,
+  PacienteStatusOperacional,
+  PacienteTabela,
+  ResultadoRD,
+} from "@/shared/types";
 import { NovoPacienteInput } from "../pacientes.types";
 
 export type FiltrosPacientes = {
@@ -188,6 +195,12 @@ export async function getPacienteById(id: string) {
         resultado_rd,
         descricao,
         dilatacao,
+        classificacao_od,
+        classificacao_oe,
+        edema_macular_od,
+        edema_macular_oe,
+        conduta,
+        retorno_em,
         created_at,
         profiles!laudos_laudador_id_fkey(full_name)
       )
@@ -211,6 +224,12 @@ export type NovoLaudoInput = {
   resultado_rd?: ResultadoRD;
   descricao?: string;
   dilatacao?: string;
+  classificacao_od?: ClassificacaoRDOlho | null;
+  classificacao_oe?: ClassificacaoRDOlho | null;
+  edema_macular_od?: boolean | null;
+  edema_macular_oe?: boolean | null;
+  conduta?: CondutaLaudo | null;
+  retorno_em?: string | null;
 };
 
 export async function criarLaudo(input: NovoLaudoInput) {
@@ -235,7 +254,7 @@ export async function criarLaudo(input: NovoLaudoInput) {
 
   let pacienteQuery = supabase
     .from("pacientes")
-    .update({ status_operacional: "laudado" })
+    .update({ status_operacional: statusAposLaudo(input.conduta ?? null) })
     .eq("id", input.paciente_id);
 
   if (organizationId) {

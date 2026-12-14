@@ -50,9 +50,9 @@ export const PATIENT_STATUS_DESCRIPTIONS: Record<
   aguardando_laudo:
     "Paciente pendente de avaliação pelo laudador. É o principal status da fila de laudos.",
   laudado:
-    "Paciente com pelo menos um laudo registrado. O sistema aplica esse status automaticamente ao emitir laudo.",
+    "Paciente com pelo menos um laudo registrado. O sistema aplica esse status automaticamente ao emitir laudo sem encaminhamento.",
   encaminhado:
-    "Paciente que precisa de acompanhamento externo, retorno, especialista ou conduta posterior.",
+    "Paciente que precisa de acompanhamento externo, retorno, especialista ou conduta posterior. Aplicado automaticamente quando o laudo tem conduta de encaminhamento.",
   resolvido:
     "Caso concluído operacionalmente, sem pendências ativas no fluxo do projeto.",
 };
@@ -72,8 +72,10 @@ export const TRAINING_WORKFLOWS: TrainingWorkflow[] = [
     icon: FileText,
     items: [
       "Abra o paciente ou use o ícone de laudo na lista de pacientes.",
-      "Informe resultado, data, dilatação e descrição clínica.",
-      "Ao salvar o laudo, o paciente passa automaticamente para Laudado.",
+      "Classifique cada olho (OD e OE) na escala internacional de retinopatia diabética e marque edema macular quando houver.",
+      "O sistema sugere o resultado resumido, a conduta e a data de retorno pelo pior olho; ajuste se necessário.",
+      "Ao salvar, o paciente passa para Laudado, ou para Encaminhado quando a conduta é de encaminhamento.",
+      "Use o botão PDF no histórico de laudos para imprimir ou salvar o laudo.",
     ],
   },
   {

@@ -2,17 +2,9 @@ import { logActivity } from "@/shared/lib/activity/log-activity";
 import { getOrganizationOverrideId } from "@/shared/lib/organization/current-client";
 import { getOrganizationIdFromRecord } from "@/shared/lib/organization/scope";
 import { createClient } from "@/shared/lib/supabase/client";
-import { ResultadoRD } from "@/shared/types";
+import type { Laudo } from "@/shared/types";
 
-export type LaudoDetalhe = {
-  id: string;
-  paciente_id: string;
-  data_laudo: string | null;
-  resultado_rd: ResultadoRD | null;
-  descricao: string | null;
-  dilatacao: string | null;
-  created_at: string;
-  updated_at: string;
+export type LaudoDetalhe = Omit<Laudo, "laudador_id" | "organization_id"> & {
   pacientes: { id: string; nome_completo: string } | null;
   profiles: { full_name: string } | null;
 };
@@ -31,6 +23,12 @@ export async function getLaudoById(id: string): Promise<LaudoDetalhe> {
       resultado_rd,
       descricao,
       dilatacao,
+      classificacao_od,
+      classificacao_oe,
+      edema_macular_od,
+      edema_macular_oe,
+      conduta,
+      retorno_em,
       created_at,
       updated_at,
       pacientes(id, nome_completo),
@@ -49,12 +47,21 @@ export async function getLaudoById(id: string): Promise<LaudoDetalhe> {
   return data as unknown as LaudoDetalhe;
 }
 
-export type AtualizarLaudoInput = {
-  data_laudo?: string;
-  resultado_rd?: ResultadoRD;
-  descricao?: string;
-  dilatacao?: string;
-};
+export type AtualizarLaudoInput = Partial<
+  Pick<
+    Laudo,
+    | "data_laudo"
+    | "resultado_rd"
+    | "descricao"
+    | "dilatacao"
+    | "classificacao_od"
+    | "classificacao_oe"
+    | "edema_macular_od"
+    | "edema_macular_oe"
+    | "conduta"
+    | "retorno_em"
+  >
+>;
 
 export async function atualizarLaudo(id: string, input: AtualizarLaudoInput) {
   const supabase = createClient();
