@@ -13,22 +13,45 @@ import {
   exportarLaudos,
   exportarPacientes,
 } from "@/shared/lib/excel-export/excel-export";
+import { useProfile } from "@/shared/hooks/use-profile";
+import { logActivity } from "@/shared/lib/activity/log-activity";
+import { getCurrentOrganizationId } from "@/shared/lib/organization/current-client";
 import { Download, Loader2 } from "lucide-react";
+import { toast } from "sonner";
 import { useState } from "react";
+
+// A planilha leva dados pessoais e de saúde (nome, CPF/CNS, resultado), então
+// só administradores exportam e toda exportação fica no log de atividade.
+const ROLES_QUE_EXPORTAM = ["admin", "developer"];
 
 export function ExportarButton() {
   const [isLoading, setIsLoading] = useState(false);
+  const { user, profile } = useProfile();
+
+  if (!user || !profile || !ROLES_QUE_EXPORTAM.includes(profile.role)) {
+    return null;
+  }
 
   async function handleExportar(tipo: "pacientes" | "laudos") {
+    if (!user) return;
     setIsLoading(true);
     try {
-      if (tipo === "pacientes") {
-        const data = await getTodosPacientes();
-        await exportarPacientes(data);
-      } else {
-        const data = await getTodosLaudos();
-        await exportarLaudos(data);
-      }
+      const total =
+        tipo === "pacientes"
+          ? await exportar(getTodosPacientes, exportarPacientes)
+          : await exportar(getTodosLaudos, exportarLaudos);
+
+      await logActivity({
+        user_id: user.id,
+        action: tipo === "pacientes" ? "pacientes_exportados" : "laudos_exportados",
+        entity_type: tipo,
+        description: `Exportou ${total} ${tipo} para planilha`,
+        organization_id: await getCurrentOrganizationId(),
+      });
+    } catch (error) {
+      toast.error("Erro ao exportar", {
+        description: error instanceof Error ? error.message : undefined,
+      });
     } finally {
       setIsLoading(false);
     }
@@ -71,4 +94,13 @@ export function ExportarButton() {
       </DropdownMenuContent>
     </DropdownMenu>
   );
+}
+
+async function exportar<Row>(
+  buscar: () => Promise<Row[]>,
+  gerarPlanilha: (rows: Row[]) => Promise<void>,
+) {
+  const rows = await buscar();
+  await gerarPlanilha(rows);
+  return rows.length;
 }
