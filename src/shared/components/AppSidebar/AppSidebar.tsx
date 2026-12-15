@@ -11,7 +11,7 @@ import {
   SidebarRail,
 } from "@/shared/components/ui/sidebar";
 import { useProfile } from "@/shared/hooks/use-profile";
-import { useOrganizationModules } from "@/features/treinamento/hooks/use-organization-modules";
+import { useEnabledClinicalModules } from "@/shared/hooks/use-enabled-clinical-module";
 import {
   Activity,
   BarChart2,
@@ -19,6 +19,7 @@ import {
   ClipboardPlus,
   FileText,
   Home,
+  ListOrdered,
   Newspaper,
   Settings,
   ShieldCheck,
@@ -32,9 +33,10 @@ import { OrganizationSwitcher } from "./OrganizationSwitcher";
 export function AppSidebar() {
   const { profile } = useProfile();
   const { data: organizationModules, isLoading: isLoadingModules } =
-    useOrganizationModules();
+    useEnabledClinicalModules();
   const canManage = profile?.role === "admin" || profile?.role === "developer";
   const isDeveloper = profile?.role === "developer";
+  const canReport = canManage || profile?.role === "laudador";
   const enabledModuleIds = new Set(
     organizationModules?.map((module) => module.module_id) ?? [],
   );
@@ -48,6 +50,16 @@ export function AppSidebar() {
       label: "Operação clínica",
       items: [
         { title: "Pacientes", href: "/pacientes", icon: Users },
+        ...(canReport
+          ? [
+              {
+                title: "Fila de laudos",
+                href: "/fila",
+                icon: ListOrdered,
+                moduleId: "oftalmo" as const,
+              },
+            ]
+          : []),
         {
           title: "Laudos",
           href: "/laudos",

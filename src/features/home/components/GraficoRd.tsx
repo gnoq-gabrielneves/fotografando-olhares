@@ -13,12 +13,12 @@ import {
   ResponsiveContainer,
   Tooltip,
 } from "recharts";
-import { getDistribuicaoRD } from "../queries/queries-home";
+import { getDistribuicaoResultados } from "@/shared/services/indicadores.services";
 
 export function GraficoRD() {
   const { data, isLoading } = useQuery({
     queryKey: queryKeys.home.distribuicaoRD,
-    queryFn: getDistribuicaoRD,
+    queryFn: getDistribuicaoResultados,
   });
 
   return (

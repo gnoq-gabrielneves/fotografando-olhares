@@ -1,8 +1,9 @@
 "use server";
 
-import { createClient } from "@/shared/lib/supabase/server";
+import { requireRole } from "@/shared/lib/auth/require-role";
+import { createAdminClient } from "@/shared/lib/supabase/admin";
+import { throwSupabaseError } from "@/shared/lib/supabase/errors";
 import type { ClinicalModule, Organization, OrganizationModule } from "@/shared/types";
-import { createClient as createAdminClient } from "@supabase/supabase-js";
 
 export type DeveloperModulesData = {
   organizations: Pick<Organization, "id" | "name" | "slug" | "status">[];
@@ -41,36 +42,25 @@ export type CriarModuloClinicoInput = {
   description?: string;
 };
 
-function getAdminClient() {
-  return createAdminClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
-  );
+const ORGANIZACAO_DUPLICADA = "Já existe uma organização com esse identificador";
+
+async function requireDeveloper() {
+  await requireRole(["developer"], "Apenas desenvolvedores podem gerenciar licenças");
+  return createAdminClient();
 }
 
-async function verificarDeveloper() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+function normalizarOrganizacao(input: CriarOrganizacaoInput) {
+  const name = input.name.trim();
+  const slug = input.slug.trim().toLowerCase();
 
-  if (!user) throw new Error("Não autenticado");
+  if (!name) throw new Error("Informe o nome da organização");
+  if (!slug) throw new Error("Informe o identificador da organização");
 
-  const { data: profile, error } = await supabase
-    .from("profiles")
-    .select("role")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  if (error) throw new Error(error.message);
-  if (profile?.role !== "developer") {
-    throw new Error("Apenas desenvolvedores podem gerenciar licenças");
-  }
+  return { name, slug };
 }
 
 export async function listarModulosPorOrganizacao(): Promise<DeveloperModulesData> {
-  await verificarDeveloper();
-  const admin = getAdminClient();
+  const admin = await requireDeveloper();
 
   const [organizationsResult, modulesResult, organizationModulesResult] =
     await Promise.all([
@@ -88,10 +78,12 @@ export async function listarModulosPorOrganizacao(): Promise<DeveloperModulesDat
         .order("enabled_at", { ascending: true }),
     ]);
 
-  if (organizationsResult.error) throw new Error(organizationsResult.error.message);
-  if (modulesResult.error) throw new Error(modulesResult.error.message);
-  if (organizationModulesResult.error) {
-    throw new Error(organizationModulesResult.error.message);
+  for (const { error } of [
+    organizationsResult,
+    modulesResult,
+    organizationModulesResult,
+  ]) {
+    if (error) throwSupabaseError(error);
   }
 
   return {
@@ -102,8 +94,7 @@ export async function listarModulosPorOrganizacao(): Promise<DeveloperModulesDat
 }
 
 export async function atualizarModuloDaOrganizacao(input: AtualizarModuloInput) {
-  await verificarDeveloper();
-  const admin = getAdminClient();
+  const admin = await requireDeveloper();
 
   if (input.enabled) {
     const { error } = await admin.from("organization_modules").upsert(
@@ -130,66 +121,34 @@ export async function atualizarModuloDaOrganizacao(input: AtualizarModuloInput) 
 }
 
 export async function criarOrganizacao(input: CriarOrganizacaoInput) {
-  await verificarDeveloper();
-  const admin = getAdminClient();
-
-  const name = input.name.trim();
-  const slug = input.slug.trim().toLowerCase();
-
-  if (!name) throw new Error("Informe o nome da organização");
-  if (!slug) throw new Error("Informe o identificador da organização");
+  const admin = await requireDeveloper();
 
   const { data, error } = await admin
     .from("organizations")
-    .insert({
-      name,
-      slug,
-      status: "active",
-    })
+    .insert({ ...normalizarOrganizacao(input), status: "active" })
     .select("id")
     .single();
 
-  if (error) {
-    if (error.code === "23505") {
-      throw new Error("Já existe uma organização com esse identificador");
-    }
-    throw new Error(error.message);
-  }
+  if (error) throwSupabaseError(error, { uniqueViolation: ORGANIZACAO_DUPLICADA });
 
   return data.id as string;
 }
 
 export async function atualizarOrganizacao(input: AtualizarOrganizacaoInput) {
-  await verificarDeveloper();
-  const admin = getAdminClient();
-
-  const name = input.name.trim();
-  const slug = input.slug.trim().toLowerCase();
+  const admin = await requireDeveloper();
 
   if (!input.id) throw new Error("Organização inválida");
-  if (!name) throw new Error("Informe o nome da organização");
-  if (!slug) throw new Error("Informe o identificador da organização");
 
   const { error } = await admin
     .from("organizations")
-    .update({
-      name,
-      slug,
-      status: input.status,
-    })
+    .update({ ...normalizarOrganizacao(input), status: input.status })
     .eq("id", input.id);
 
-  if (error) {
-    if (error.code === "23505") {
-      throw new Error("Já existe uma organização com esse identificador");
-    }
-    throw new Error(error.message);
-  }
+  if (error) throwSupabaseError(error, { uniqueViolation: ORGANIZACAO_DUPLICADA });
 }
 
 export async function criarModuloClinico(input: CriarModuloClinicoInput) {
-  await verificarDeveloper();
-  const admin = getAdminClient();
+  const admin = await requireDeveloper();
 
   const id = input.id.trim().toLowerCase();
   const name = input.name.trim();
@@ -209,9 +168,8 @@ export async function criarModuloClinico(input: CriarModuloClinicoInput) {
   });
 
   if (error) {
-    if (error.code === "23505") {
-      throw new Error("Já existe um módulo com esse identificador");
-    }
-    throw new Error(error.message);
+    throwSupabaseError(error, {
+      uniqueViolation: "Já existe um módulo com esse identificador",
+    });
   }
 }

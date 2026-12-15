@@ -18,7 +18,7 @@ import {
   ResponsiveContainer,
   Tooltip,
 } from "recharts";
-import { getDistribuicaoResultados } from "../services/relatorios-services";
+import { getDistribuicaoResultados } from "@/shared/services/indicadores.services";
 
 export function RelatorioResultados() {
   const { data, isLoading } = useQuery({

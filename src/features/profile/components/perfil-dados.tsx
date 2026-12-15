@@ -4,7 +4,7 @@ import { Input } from "@/shared/components/ui/input";
 import { useProfile } from "@/shared/hooks/use-profile";
 import { Loader2 } from "lucide-react";
 import { useState } from "react";
-import { useAtualizarPerfil } from "../hooks/use-profile";
+import { useAtualizarPerfil } from "../hooks/use-atualizar-perfil";
 
 const inputClass =
   "bg-white border-slate-200 text-slate-800 placeholder:text-slate-500 focus-visible:ring-cyan-500 h-10";

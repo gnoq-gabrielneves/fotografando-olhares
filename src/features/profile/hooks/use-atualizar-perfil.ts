@@ -9,7 +9,7 @@ export function useAtualizarPerfil(onSuccess?: () => void) {
   return useMutation({
     mutationFn: atualizarPerfil,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["current-user"] });
+      queryClient.invalidateQueries({ queryKey: queryKeys.currentUser });
       queryClient.invalidateQueries({ queryKey: queryKeys.profile.all });
       toast.success("Perfil atualizado com sucesso!");
       onSuccess?.();

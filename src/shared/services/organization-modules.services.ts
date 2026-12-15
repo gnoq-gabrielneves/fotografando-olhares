@@ -1,4 +1,5 @@
 import { getCurrentOrganizationId } from "@/shared/lib/organization/current-client";
+import { scopeToOrganization } from "@/shared/lib/organization/scope";
 import { createClient } from "@/shared/lib/supabase/client";
 import type { OrganizationModule } from "@/shared/types";
 
@@ -8,7 +9,7 @@ export async function getCurrentOrganizationModules(): Promise<
   const supabase = createClient();
   const organizationId = await getCurrentOrganizationId();
 
-  let query = supabase
+  const query = supabase
     .from("organization_modules")
     .select(
       `
@@ -30,11 +31,7 @@ export async function getCurrentOrganizationModules(): Promise<
     .eq("status", "active")
     .order("enabled_at", { ascending: true });
 
-  if (organizationId) {
-    query = query.eq("organization_id", organizationId);
-  }
-
-  const { data, error } = await query;
+  const { data, error } = await scopeToOrganization(query, organizationId);
 
   if (error) throw new Error(error.message);
   return (data ?? []) as unknown as OrganizationModule[];

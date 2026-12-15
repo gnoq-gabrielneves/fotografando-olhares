@@ -1,12 +1,12 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
-import { useAvatarUpload } from "@/shared/hooks/use-avatar";
+import { useImageUpload } from "@/shared/hooks/use-image-upload";
 import { useProfile } from "@/shared/hooks/use-profile";
 import { formatDisplayTextOrDash } from "@/shared/lib/format/text";
 import { Camera, Loader2 } from "lucide-react";
 import { useRef } from "react";
 import { toast } from "sonner";
-import { useAtualizarPerfil } from "../hooks/use-profile";
+import { useAtualizarPerfil } from "../hooks/use-atualizar-perfil";
 
 const roleLabel: Record<string, string> = {
   developer: "Desenvolvedor",
@@ -24,7 +24,7 @@ const roleBadge: Record<string, string> = {
 
 export function PerfilAvatar() {
   const { profile, user } = useProfile();
-  const { upload, isUploading } = useAvatarUpload();
+  const { upload, isUploading } = useImageUpload();
   const { mutate: atualizar, isPending } = useAtualizarPerfil();
   const inputRef = useRef<HTMLInputElement>(null);
 

@@ -24,6 +24,7 @@ import {
 import { useState } from "react";
 import {
   ACTIVITY_ACTION_OPTIONS,
+  ACTIVITY_FILTER_ALL,
   getActivityActionConfig,
 } from "../lib/activity-actions";
 import {
@@ -74,8 +75,8 @@ const PAGE_SIZE = 25;
 
 export function AtividadePage() {
   const [filtros, setFiltros] = useState<FiltrosAtividade>({
-    action: "todos",
-    user_id: "todos",
+    action: ACTIVITY_FILTER_ALL,
+    user_id: ACTIVITY_FILTER_ALL,
     page: 1,
     pageSize: PAGE_SIZE,
   });
@@ -135,7 +136,7 @@ export function AtividadePage() {
               <SelectValue placeholder="Todos os usuários" />
             </SelectTrigger>
             <SelectContent position="popper">
-              <SelectItem value="todos">Todos os usuários</SelectItem>
+              <SelectItem value={ACTIVITY_FILTER_ALL}>Todos os usuários</SelectItem>
               {usuarios?.map((u) => (
                 <SelectItem key={u.id} value={u.id}>
                   {formatDisplayTextOrDash(u.full_name)}

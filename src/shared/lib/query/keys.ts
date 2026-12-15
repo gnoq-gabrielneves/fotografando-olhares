@@ -1,4 +1,5 @@
 export const queryKeys = {
+  currentUser: ["current-user"] as const,
   profile: {
     all: ["profile"] as const,
     byId: (id: string) => ["profile", id] as const,
@@ -13,6 +14,12 @@ export const queryKeys = {
     lista: (filtros: object) => ["laudos", "lista", filtros] as const,
     byPaciente: (pacienteId: string) => ["laudos", pacienteId] as const,
     byId: (id: string) => ["laudos", "detalhe", id] as const,
+  },
+  fila: {
+    all: ["fila"] as const,
+    lista: (page: number, pageSize: number) =>
+      ["fila", "lista", page, pageSize] as const,
+    resumo: ["fila", "resumo"] as const,
   },
   documentos: {
     all: ["documentos"] as const,

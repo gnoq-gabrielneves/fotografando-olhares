@@ -9,11 +9,13 @@ import { useEnabledClinicalModule } from "@/shared/hooks/use-enabled-clinical-mo
 import { queryKeys } from "@/shared/lib/query/keys";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, Eye, LockKeyhole } from "lucide-react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 
 export default function NovoLaudoPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
+  const veioDaFila = useSearchParams().get("origem") === "fila";
+  const voltarPara = veioDaFila ? "/fila" : `/pacientes/${id}`;
 
   const { data: paciente, isLoading } = useQuery({
     queryKey: queryKeys.pacientes.byId(id),
@@ -26,11 +28,11 @@ export default function NovoLaudoPage() {
     <div className="w-full space-y-6">
       <div className="space-y-4">
         <button
-          onClick={() => router.push(`/pacientes/${id}`)}
+          onClick={() => router.push(voltarPara)}
           className="flex items-center gap-1.5 text-slate-500 hover:text-slate-600 text-sm transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          Voltar para o paciente
+          {veioDaFila ? "Voltar para a fila" : "Voltar para o paciente"}
         </button>
 
         <PageHeader
@@ -50,7 +52,7 @@ export default function NovoLaudoPage() {
         <div className="h-64 animate-pulse rounded-xl border border-slate-200 bg-white shadow-sm" />
       ) : hasOftalmo ? (
         <div className="w-full bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
-          <LaudoForm pacienteId={id} />
+          <LaudoForm pacienteId={id} returnTo={voltarPara} />
         </div>
       ) : (
         <div className="rounded-xl border border-slate-200 bg-white p-8 text-center shadow-sm">

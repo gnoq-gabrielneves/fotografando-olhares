@@ -10,7 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/shared/components/ui/select";
-import { useAvatarUpload } from "@/shared/hooks/use-avatar";
+import { useImageUpload } from "@/shared/hooks/use-image-upload";
 import { useProfile } from "@/shared/hooks/use-profile";
 import { getOrganizationOverrideId } from "@/shared/lib/organization/current-client";
 import type { UserRole } from "@/shared/types";
@@ -59,7 +59,7 @@ export function NovoUsuarioForm({ onSuccess }: Props) {
   const currentOrganizationId = isDeveloper
     ? getOrganizationOverrideId() || profile?.organization_id || ""
     : profile?.organization_id || "";
-  const { upload, isUploading } = useAvatarUpload();
+  const { upload, isUploading } = useImageUpload();
   const { mutate: criar, isPending } = useCriarUsuario(onSuccess);
   const { data: organizacoes, isLoading: isLoadingOrganizacoes } =
     useOrganizacoes(isDeveloper);
