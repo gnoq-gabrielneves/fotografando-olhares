@@ -16,7 +16,8 @@ export const queryKeys = {
   },
   fila: {
     all: ["fila"] as const,
-    lista: (page: number) => ["fila", "lista", page] as const,
+    lista: (page: number, pageSize: number) =>
+      ["fila", "lista", page, pageSize] as const,
     resumo: ["fila", "resumo"] as const,
   },
   documentos: {

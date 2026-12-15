@@ -19,10 +19,10 @@ import {
 /** A fila muda quando outros laudadores trabalham: recarrega a cada minuto. */
 const FILA_REFETCH_MS = 60_000;
 
-export function useFilaLaudos(page: number) {
+export function useFilaLaudos(page: number, pageSize: number) {
   return useQuery({
-    queryKey: queryKeys.fila.lista(page),
-    queryFn: () => getFilaLaudos(page),
+    queryKey: queryKeys.fila.lista(page, pageSize),
+    queryFn: () => getFilaLaudos(page, pageSize),
     refetchInterval: FILA_REFETCH_MS,
     placeholderData: keepPreviousData,
   });

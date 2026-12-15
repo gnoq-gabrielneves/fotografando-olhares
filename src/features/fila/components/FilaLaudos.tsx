@@ -4,6 +4,7 @@ import { MetricCard } from "@/shared/components/metrics/MetricCard";
 import { PageHeader } from "@/shared/components/PageHeader/PageHeader";
 import { EmptyState, QueryErrorState } from "@/shared/components/states/EmptyState";
 import { Button } from "@/shared/components/ui/button";
+import { useFitPageSize } from "@/shared/hooks/use-fit-page-size";
 import { useProfile } from "@/shared/hooks/use-profile";
 import { AlarmClock, CheckCircle2, Inbox, ListOrdered, Loader2, Play, Timer } from "lucide-react";
 import { PacientesPaginacao } from "@/features/pacientes/components/PacientesPaginacao";
@@ -14,15 +15,26 @@ import {
   useLiberarReserva,
   useReservarPaciente,
 } from "../hooks/use-fila";
-import { FILA_PAGE_SIZE } from "../services/fila.services";
+
+/** Alturas em px usadas para calcular quantas linhas cabem na tela. */
+const LINHA_ESTIMADA = 58;
+const CABECALHO_TABELA = 45;
+/** Paginação (32) + espaçamento (16) + padding inferior da página (28). */
+const ESPACO_ABAIXO = 76;
 import { FilaLaudosTabela } from "./FilaLaudosTabela";
 
 export function FilaLaudos() {
   const { user, profile } = useProfile();
+  const [listaRef, pageSize] = useFitPageSize<HTMLDivElement>({
+    estimatedRowHeight: LINHA_ESTIMADA,
+    headerHeight: CABECALHO_TABELA,
+    reservedBelow: ESPACO_ABAIXO,
+  });
   const [requestedPage, setPage] = useState(1);
-  const { data, error, isError, isLoading } = useFilaLaudos(requestedPage);
-  // A fila encolhe enquanto outros laudam: não deixa a página passar do fim.
-  const totalPages = Math.max(1, Math.ceil((data?.total ?? 0) / FILA_PAGE_SIZE));
+  const { data, error, isError, isLoading } = useFilaLaudos(requestedPage, pageSize);
+  // A fila encolhe enquanto outros laudam e a página muda de tamanho com a
+  // janela: não deixa a página passar do fim.
+  const totalPages = Math.max(1, Math.ceil((data?.total ?? 0) / pageSize));
   const page = Math.min(requestedPage, totalPages);
   if (page !== requestedPage) setPage(page);
   const reservar = useReservarPaciente();
@@ -91,6 +103,7 @@ export function FilaLaudos() {
         />
       </div>
 
+      <div ref={listaRef} className="space-y-4">
       {isError ? (
         <QueryErrorState message={error.message} />
       ) : isLoading ? (
@@ -115,12 +128,13 @@ export function FilaLaudos() {
           />
           <PacientesPaginacao
             page={page}
-            pageSize={FILA_PAGE_SIZE}
+            pageSize={pageSize}
             total={data.total}
             onPageChange={setPage}
           />
         </>
       )}
+      </div>
     </div>
   );
 }

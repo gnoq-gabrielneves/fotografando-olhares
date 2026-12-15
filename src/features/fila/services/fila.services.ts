@@ -7,7 +7,6 @@ import { createClient } from "@/shared/lib/supabase/client";
 import type { PacienteStatusOperacional } from "@/shared/types";
 import { limiteCadastroAtrasado } from "../lib/prazo-laudo";
 
-export const FILA_PAGE_SIZE = 15;
 
 export type PacienteNaFila = {
   id: string;
@@ -78,10 +77,13 @@ export async function getResumoFila() {
   return contarFila(await requireOrganizationId());
 }
 
-export async function getFilaLaudos(page = 1): Promise<FilaLaudos> {
+export async function getFilaLaudos(
+  page: number,
+  pageSize: number,
+): Promise<FilaLaudos> {
   const organizationId = await requireOrganizationId();
   const supabase = createClient();
-  const from = (page - 1) * FILA_PAGE_SIZE;
+  const from = (page - 1) * pageSize;
 
   const [resumo, lista] = await Promise.all([
     contarFila(organizationId),
@@ -102,7 +104,7 @@ export async function getFilaLaudos(page = 1): Promise<FilaLaudos> {
       .eq("organization_id", organizationId)
       .in("status_operacional", AWAITING_LAUDO_STATUSES)
       .order("created_at", { ascending: true })
-      .range(from, from + FILA_PAGE_SIZE - 1),
+      .range(from, from + pageSize - 1),
   ]);
 
   if (lista.error) throw new Error(lista.error.message);
