@@ -24,6 +24,7 @@ import {
 } from "@/shared/lib/utils/paciente-status";
 import { resultadoBadge } from "@/shared/lib/utils/resultado-badge";
 import { PacienteDetalhado, ResultadoRD } from "@/shared/types";
+import { usePermissoes } from "@/shared/hooks/use-permissoes";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   ArrowLeft,
@@ -95,6 +96,9 @@ function SummaryItem({
 export function PacienteHeader({ paciente, hasOftalmo }: Props) {
   const router = useRouter();
   const queryClient = useQueryClient();
+  const { podeLaudar, podeExcluirPaciente, podeEditarPaciente } =
+    usePermissoes();
+  const podeEditar = podeEditarPaciente(paciente.extensionista_id);
   const idade = calcularIdade(paciente.data_nascimento);
   const ultimoLaudo = paciente.laudos?.[0];
   const resultado = ultimoLaudo?.resultado_rd;
@@ -153,67 +157,69 @@ export function PacienteHeader({ paciente, hasOftalmo }: Props) {
               <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500">
                 <span>{sexoLabel(paciente.sexo)}</span>
                 {idade ? <span>{idade} anos</span> : null}
-                <span>
-                  Cadastro em {formatarData(paciente.created_at)}
-                </span>
+                <span>Cadastro em {formatarData(paciente.created_at)}</span>
               </div>
             </div>
           </div>
 
           <div className="flex flex-wrap gap-2 lg:justify-end">
-            <AlertDialog>
-              <AlertDialogTrigger asChild>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="gap-2 bg-transparent border-red-200 text-red-500 hover:bg-red-50 hover:text-red-600 hover:border-red-300"
-                >
-                  <Trash2 className="w-4 h-4" />
-                  Excluir
-                </Button>
-              </AlertDialogTrigger>
-              <AlertDialogContent className="bg-white border-slate-200 !max-w-xs w-[calc(100%-2rem)] p-6 rounded-xl">
-                <div className="flex items-center justify-center w-12 h-12 rounded-full bg-red-50 border border-red-200 mx-auto mb-4">
-                  <Trash2 className="w-5 h-5 text-red-500" />
-                </div>
-                <AlertDialogHeader className="text-center space-y-1">
-                  <AlertDialogTitle className="text-slate-800 text-base">
-                    Excluir paciente?
-                  </AlertDialogTitle>
-                  <AlertDialogDescription className="text-slate-500 text-sm">
-                    Todos os laudos de{" "}
-                    <span className="text-slate-800 font-medium">
-                      {formatDisplayTextOrDash(paciente.nome_completo)}
-                    </span>{" "}
-                    serão excluídos permanentemente.
-                  </AlertDialogDescription>
-                </AlertDialogHeader>
-                <AlertDialogFooter className="mt-4 flex gap-2 sm:flex-row">
-                  <AlertDialogCancel className="flex-1 bg-transparent border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-800">
-                    Cancelar
-                  </AlertDialogCancel>
-                  <AlertDialogAction
-                    onClick={() => deletar()}
-                    disabled={isDeletando}
-                    className="flex-1 bg-red-600 hover:bg-red-500 text-white border-0"
+            {podeExcluirPaciente ? (
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="gap-2 bg-transparent border-red-200 text-red-500 hover:bg-red-50 hover:text-red-600 hover:border-red-300"
                   >
-                    {isDeletando ? "Excluindo..." : "Excluir"}
-                  </AlertDialogAction>
-                </AlertDialogFooter>
-              </AlertDialogContent>
-            </AlertDialog>
+                    <Trash2 className="w-4 h-4" />
+                    Excluir
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent className="bg-white border-slate-200 !max-w-xs w-[calc(100%-2rem)] p-6 rounded-xl">
+                  <div className="flex items-center justify-center w-12 h-12 rounded-full bg-red-50 border border-red-200 mx-auto mb-4">
+                    <Trash2 className="w-5 h-5 text-red-500" />
+                  </div>
+                  <AlertDialogHeader className="text-center space-y-1">
+                    <AlertDialogTitle className="text-slate-800 text-base">
+                      Excluir paciente?
+                    </AlertDialogTitle>
+                    <AlertDialogDescription className="text-slate-500 text-sm">
+                      Todos os laudos de{" "}
+                      <span className="text-slate-800 font-medium">
+                        {formatDisplayTextOrDash(paciente.nome_completo)}
+                      </span>{" "}
+                      serão excluídos permanentemente.
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter className="mt-4 flex gap-2 sm:flex-row">
+                    <AlertDialogCancel className="flex-1 bg-transparent border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-800">
+                      Cancelar
+                    </AlertDialogCancel>
+                    <AlertDialogAction
+                      onClick={() => deletar()}
+                      disabled={isDeletando}
+                      className="flex-1 bg-red-600 hover:bg-red-500 text-white border-0"
+                    >
+                      {isDeletando ? "Excluindo..." : "Excluir"}
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+            ) : null}
 
-            <Button
-              onClick={() => router.push(`/pacientes/${paciente.id}/editar`)}
-              variant="outline"
-              size="sm"
-              className="gap-2 bg-transparent border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-800"
-            >
-              <Pencil className="w-4 h-4" />
-              Editar
-            </Button>
+            {podeEditar ? (
+              <Button
+                onClick={() => router.push(`/pacientes/${paciente.id}/editar`)}
+                variant="outline"
+                size="sm"
+                className="gap-2 bg-transparent border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-800"
+              >
+                <Pencil className="w-4 h-4" />
+                Editar
+              </Button>
+            ) : null}
 
-            {hasOftalmo ? (
+            {hasOftalmo && podeLaudar ? (
               <Button
                 onClick={() => router.push(`/pacientes/${paciente.id}/laudo`)}
                 size="sm"

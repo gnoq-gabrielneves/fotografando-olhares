@@ -15,38 +15,75 @@ import {
 } from "@/shared/lib/excel-export/excel-export";
 import { Download, Loader2 } from "lucide-react";
 import { useState } from "react";
+import { toast } from "sonner";
 
-export function ExportarButton() {
+type TipoExportacao = "pacientes" | "laudos";
+
+const rotulos: Record<TipoExportacao, string> = {
+  pacientes: "Exportar pacientes",
+  laudos: "Exportar laudos",
+};
+
+const triggerClass =
+  "gap-2 bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900";
+
+type Props = {
+  /** O que esta tela oferece para exportar. Com um tipo só, vira um botão direto. */
+  tipos?: TipoExportacao[];
+};
+
+export function ExportarButton({ tipos = ["pacientes", "laudos"] }: Props) {
   const [isLoading, setIsLoading] = useState(false);
 
-  async function handleExportar(tipo: "pacientes" | "laudos") {
+  async function handleExportar(tipo: TipoExportacao) {
     setIsLoading(true);
     try {
       if (tipo === "pacientes") {
-        const data = await getTodosPacientes();
-        await exportarPacientes(data);
+        await exportarPacientes(await getTodosPacientes());
       } else {
-        const data = await getTodosLaudos();
-        await exportarLaudos(data);
+        await exportarLaudos(await getTodosLaudos());
       }
+      toast.success(
+        tipo === "pacientes"
+          ? "Planilha de pacientes gerada."
+          : "Planilha de laudos gerada.",
+      );
+    } catch (error) {
+      toast.error("Não foi possível exportar", {
+        description:
+          error instanceof Error ? error.message : "Tente novamente.",
+      });
     } finally {
       setIsLoading(false);
     }
   }
 
+  const icone = isLoading ? (
+    <Loader2 className="w-4 h-4 animate-spin" />
+  ) : (
+    <Download className="w-4 h-4" />
+  );
+
+  if (tipos.length === 1) {
+    const [tipo] = tipos;
+    return (
+      <Button
+        variant="outline"
+        disabled={isLoading}
+        onClick={() => handleExportar(tipo)}
+        className={triggerClass}
+      >
+        {icone}
+        Exportar
+      </Button>
+    );
+  }
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button
-          variant="outline"
-          disabled={isLoading}
-          className="gap-2 bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-        >
-          {isLoading ? (
-            <Loader2 className="w-4 h-4 animate-spin" />
-          ) : (
-            <Download className="w-4 h-4" />
-          )}
+        <Button variant="outline" disabled={isLoading} className={triggerClass}>
+          {icone}
           Exportar
         </Button>
       </DropdownMenuTrigger>
@@ -54,20 +91,16 @@ export function ExportarButton() {
         align="end"
         className="bg-white border-slate-200 text-slate-700"
       >
-        <DropdownMenuItem
-          onClick={() => handleExportar("pacientes")}
-          className="gap-2 cursor-pointer hover:bg-slate-100 focus:bg-slate-100"
-        >
-          <Download className="w-4 h-4 text-slate-400" />
-          Exportar pacientes
-        </DropdownMenuItem>
-        <DropdownMenuItem
-          onClick={() => handleExportar("laudos")}
-          className="gap-2 cursor-pointer hover:bg-slate-100 focus:bg-slate-100"
-        >
-          <Download className="w-4 h-4 text-slate-400" />
-          Exportar laudos
-        </DropdownMenuItem>
+        {tipos.map((tipo) => (
+          <DropdownMenuItem
+            key={tipo}
+            onClick={() => handleExportar(tipo)}
+            className="gap-2 cursor-pointer hover:bg-slate-100 focus:bg-slate-100"
+          >
+            <Download className="w-4 h-4 text-slate-400" />
+            {rotulos[tipo]}
+          </DropdownMenuItem>
+        ))}
       </DropdownMenuContent>
     </DropdownMenu>
   );

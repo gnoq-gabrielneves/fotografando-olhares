@@ -16,6 +16,7 @@ import { formatIsoDateToBrazilian } from "@/shared/lib/format/date";
 import { formatDisplayTextOrDash } from "@/shared/lib/format/text";
 import { resultadoBadge } from "@/shared/lib/utils/resultado-badge";
 import { ResultadoRD } from "@/shared/types";
+import { usePermissoes } from "@/shared/hooks/use-permissoes";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, Pencil } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -33,6 +34,7 @@ function formatarData(data: string | null) {
 
 export function LaudosTabela() {
   const router = useRouter();
+  const { podeLaudar } = usePermissoes();
   const [page, setPage] = useState(1);
   const [busca, setBusca] = useState("");
   const [resultadoRd, setResultadoRd] = useState("todos");
@@ -134,18 +136,20 @@ export function LaudosTabela() {
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center justify-end gap-1">
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          router.push(`/laudos/${laudo.id}/editar`);
-                        }}
-                        className="h-8 w-8 p-0 text-slate-400 hover:text-cyan-700 hover:bg-cyan-50"
-                        title="Editar laudo"
-                      >
-                        <Pencil className="w-4 h-4" />
-                      </Button>
+                      {podeLaudar ? (
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            router.push(`/laudos/${laudo.id}/editar`);
+                          }}
+                          className="h-8 w-8 p-0 text-slate-400 hover:text-cyan-700 hover:bg-cyan-50"
+                          title="Editar laudo"
+                        >
+                          <Pencil className="w-4 h-4" />
+                        </Button>
+                      ) : null}
                       <Button
                         size="sm"
                         variant="ghost"
