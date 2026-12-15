@@ -6,7 +6,7 @@ import { PacienteSkeleton } from "@/features/pacientes/components/PacienteSkelet
 import { getPacienteById } from "@/features/pacientes/services/pacientes.services";
 import { useEnabledClinicalModule } from "@/shared/hooks/use-enabled-clinical-module";
 import { queryKeys } from "@/shared/lib/query/keys";
-import { LaudoComLaudador, PacienteDetalhado } from "@/shared/types";
+import type { PacienteDetalhado } from "@/shared/types";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
 
@@ -36,10 +36,7 @@ export default function PacientePage() {
       <PacienteHeader paciente={paciente} hasOftalmo={hasOftalmo} />
       <PacienteInfo paciente={paciente} hasOftalmo={hasOftalmo} />
       {hasOftalmo ? (
-        <PacienteLaudos
-          laudos={paciente.laudos as LaudoComLaudador[]}
-          pacienteId={paciente.id}
-        />
+        <PacienteLaudos paciente={paciente} />
       ) : null}
     </div>
   );

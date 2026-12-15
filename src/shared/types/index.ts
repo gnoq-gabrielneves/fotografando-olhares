@@ -139,6 +139,26 @@ export const RESULTADOS_RD = [
 
 export type ResultadoRD = (typeof RESULTADOS_RD)[number];
 
+/** Escala clínica internacional de retinopatia diabética, por olho. */
+export const CLASSIFICACOES_RD_OLHO = [
+  "sem_rd",
+  "rdnp_leve",
+  "rdnp_moderada",
+  "rdnp_grave",
+  "rdp",
+  "nao_gradavel",
+] as const;
+export type ClassificacaoRDOlho = (typeof CLASSIFICACOES_RD_OLHO)[number];
+
+export const CONDUTAS_LAUDO = [
+  "retorno_12_meses",
+  "retorno_6_meses",
+  "encaminhar_eletivo",
+  "encaminhar_urgente",
+  "repetir_exame",
+] as const;
+export type CondutaLaudo = (typeof CONDUTAS_LAUDO)[number];
+
 export type Laudo = {
   id: string;
   paciente_id: string;
@@ -148,6 +168,12 @@ export type Laudo = {
   resultado_rd: ResultadoRD | null;
   descricao: string | null;
   dilatacao: string | null;
+  classificacao_od: ClassificacaoRDOlho | null;
+  classificacao_oe: ClassificacaoRDOlho | null;
+  edema_macular_od: boolean | null;
+  edema_macular_oe: boolean | null;
+  conduta: CondutaLaudo | null;
+  retorno_em: string | null;
   created_at: string;
   updated_at: string;
 };
