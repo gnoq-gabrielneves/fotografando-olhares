@@ -40,7 +40,7 @@ export const condutaBadge: Record<CondutaLaudo, string> = {
 };
 
 /** Prazo, em meses a partir da data do laudo, para o retorno ou atendimento. */
-const MESES_ATE_RETORNO: Record<CondutaLaudo, number> = {
+export const MESES_ATE_RETORNO: Record<CondutaLaudo, number> = {
   retorno_12_meses: 12,
   retorno_6_meses: 6,
   encaminhar_eletivo: 3,
