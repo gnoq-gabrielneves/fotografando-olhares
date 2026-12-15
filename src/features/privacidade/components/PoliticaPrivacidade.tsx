@@ -50,8 +50,8 @@ export function PoliticaPrivacidade() {
           como e para que os dados são usados.
         </p>
         <p>
-          <strong>Operador:</strong> <Pending value={c.operador.nome} />.
-          Desenvolve e mantém o sistema e trata os dados somente conforme as
+          <strong>Operador:</strong> <Pending value={c.operador.nome} />
+          {" · "}CNPJ: <Pending value={c.operador.cnpj} />. Desenvolve e mantém o sistema e trata os dados somente conforme as
           instruções do controlador.
         </p>
         <p>

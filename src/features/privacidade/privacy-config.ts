@@ -14,7 +14,8 @@ export const PRIVACY_CONFIG = {
     cnpj: "A definir",
   },
   operador: {
-    nome: "A definir (empresa que desenvolve e mantém o sistema)",
+    nome: "GNOQ – Global Node of Quantum (Gabriel Neves Oliveira Quintão e Cia Ltda)",
+    cnpj: "A definir",
   },
   encarregado: {
     nome: "A definir",
