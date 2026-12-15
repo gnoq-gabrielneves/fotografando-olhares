@@ -4,6 +4,7 @@ import { formatDisplayTextOrDash } from "@/shared/lib/format/text";
 import { resultadoBadge } from "@/shared/lib/utils/resultado-badge";
 import { PacienteResumo, ResultadoRD } from "@/shared/types";
 import { useQuery } from "@tanstack/react-query";
+import { QueryErrorState } from "@/shared/components/states/EmptyState";
 import { ArrowRight, Clock } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { getUltimosPacientes } from "../queries/queries-home";
@@ -11,7 +12,7 @@ import { getUltimosPacientes } from "../queries/queries-home";
 export function UltimosPacientes() {
   const router = useRouter();
 
-  const { data, isLoading } = useQuery({
+  const { data, error, isError, isLoading } = useQuery({
     queryKey: queryKeys.home.ultimosPacientes,
     queryFn: getUltimosPacientes,
   });
@@ -38,6 +39,10 @@ export function UltimosPacientes() {
             {Array.from({ length: 6 }).map((_, i) => (
               <div key={i} className="h-11 bg-slate-100 rounded-lg animate-pulse" />
             ))}
+          </div>
+        ) : isError ? (
+          <div className="p-4">
+            <QueryErrorState message={error.message} />
           </div>
         ) : !data?.length ? (
           <div className="flex items-center justify-center py-12 text-slate-400 text-sm">

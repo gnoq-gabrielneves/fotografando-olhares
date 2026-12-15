@@ -122,7 +122,7 @@ export async function getUltimosPacientes(): Promise<PacienteResumo[]> {
       nome_completo,
       created_at,
       locais_atendimento(nome),
-      profiles(full_name),
+      profiles!pacientes_extensionista_id_fkey(full_name),
       laudos(resultado_rd)
     `,
     )
