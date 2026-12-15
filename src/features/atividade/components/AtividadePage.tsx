@@ -105,7 +105,7 @@ export function AtividadePage() {
         description="Histórico de ações do sistema"
         meta={
           data ? (
-          <span className="ml-auto text-xs text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full">
+          <span className="ml-auto text-xs text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
             {data.count} {data.count === 1 ? "registro" : "registros"}
           </span>
           ) : null
@@ -174,7 +174,7 @@ export function AtividadePage() {
           Object.entries(grupos).map(([dia, items]) => (
             <div key={dia}>
               <div className="px-6 py-2 bg-slate-50 border-b border-slate-100">
-                <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
                   {formatSentenceStart(dia)}
                 </p>
               </div>
@@ -217,7 +217,7 @@ export function AtividadePage() {
                       >
                         {cfg.label}
                       </span>
-                      <span className="text-xs text-slate-400 whitespace-nowrap">
+                      <span className="text-xs text-slate-500 whitespace-nowrap">
                         {formatarData(log.created_at)}
                       </span>
                     </div>
@@ -233,12 +233,13 @@ export function AtividadePage() {
       {/* Paginação */}
       {!isError && totalPages > 1 && (
         <div className="flex items-center justify-between">
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-500">
             Página {filtros.page} de {totalPages}
           </p>
           <div className="flex items-center gap-2">
             <button
               disabled={(filtros.page ?? 1) <= 1}
+              aria-label="Página anterior"
               onClick={() => setFiltros((p) => ({ ...p, page: (p.page ?? 1) - 1 }))}
               className="p-1.5 rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             >
@@ -246,6 +247,7 @@ export function AtividadePage() {
             </button>
             <button
               disabled={(filtros.page ?? 1) >= totalPages}
+              aria-label="Próxima página"
               onClick={() => setFiltros((p) => ({ ...p, page: (p.page ?? 1) + 1 }))}
               className="p-1.5 rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             >

@@ -61,7 +61,7 @@ function UsuarioCard({ usuario, isCurrentUser }: { usuario: Profile; isCurrentUs
     <div className="flex items-center gap-4 p-4 rounded-xl border border-slate-200 bg-white shadow-sm hover:border-slate-300 transition-colors">
       <Avatar className="w-11 h-11 border border-slate-200 shrink-0">
         <AvatarImage src={usuario.avatar_url || undefined} />
-        <AvatarFallback className="bg-cyan-50 text-cyan-600 text-sm font-semibold">
+        <AvatarFallback className="bg-cyan-50 text-cyan-700 text-sm font-semibold">
           {initials}
         </AvatarFallback>
       </Avatar>
@@ -72,10 +72,10 @@ function UsuarioCard({ usuario, isCurrentUser }: { usuario: Profile; isCurrentUs
             {formatDisplayTextOrDash(usuario.full_name)}
           </span>
           {isCurrentUser && (
-            <span className="text-xs text-slate-400 font-normal">(você)</span>
+            <span className="text-xs text-slate-500 font-normal">(você)</span>
           )}
         </div>
-        <p className="text-xs text-slate-400 mt-0.5">
+        <p className="text-xs text-slate-500 mt-0.5">
           Membro desde {formatarData(usuario.created_at)}
         </p>
       </div>
@@ -93,14 +93,15 @@ function UsuarioCard({ usuario, isCurrentUser }: { usuario: Profile; isCurrentUs
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-8 w-8 p-0 text-slate-400 hover:text-red-500 hover:bg-red-50"
+                aria-label={`Excluir ${usuario.full_name ?? "usuário"}`}
+                className="h-8 w-8 p-0 text-slate-500 hover:text-red-500 hover:bg-red-50"
               >
                 <Trash2 className="w-4 h-4" />
               </Button>
             </AlertDialogTrigger>
             <AlertDialogContent className="bg-white border-slate-200 !max-w-xs w-[calc(100%-2rem)] p-6 rounded-xl">
               <div className="flex items-center justify-center w-12 h-12 rounded-full bg-red-50 border border-red-200 mx-auto mb-4">
-                <Trash2 className="w-5 h-5 text-red-500" />
+                <Trash2 className="w-5 h-5 text-red-600" />
               </div>
               <AlertDialogHeader className="text-center space-y-1">
                 <AlertDialogTitle className="text-slate-800 text-base">
@@ -139,10 +140,10 @@ function RoleSection({ role, usuarios, currentUserId }: { role: string; usuarios
   return (
     <div className="space-y-2">
       <div className="flex items-center gap-3">
-        <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">
+        <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">
           {roleLabel[role] ?? role}
         </span>
-        <span className="text-xs text-slate-300">{usuarios.length}</span>
+        <span className="text-xs text-slate-500">{usuarios.length}</span>
         <div className="h-px bg-slate-100 flex-1" />
       </div>
       <div className="space-y-2">

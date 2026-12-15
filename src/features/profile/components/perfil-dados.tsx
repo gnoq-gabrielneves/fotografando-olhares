@@ -7,7 +7,7 @@ import { useState } from "react";
 import { useAtualizarPerfil } from "../hooks/use-profile";
 
 const inputClass =
-  "bg-white border-slate-200 text-slate-800 placeholder:text-slate-400 focus-visible:ring-cyan-500 h-10";
+  "bg-white border-slate-200 text-slate-800 placeholder:text-slate-500 focus-visible:ring-cyan-500 h-10";
 const labelClass = "text-slate-600 text-xs mb-1.5 block";
 
 export function PerfilDados() {
@@ -44,13 +44,14 @@ export function PerfilDados() {
 
   return (
     <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
-      <h2 className="text-xs font-medium text-cyan-600 uppercase tracking-wider mb-6">
+      <h2 className="text-xs font-medium text-cyan-700 uppercase tracking-wider mb-6">
         Dados pessoais
       </h2>
       <form onSubmit={onSubmit} className="space-y-4">
         <div className="space-y-1.5">
-          <label className={labelClass}>Nome completo *</label>
+          <label htmlFor="perfil-nome-completo" className={labelClass}>Nome completo *</label>
           <Input
+            id="perfil-nome-completo"
             value={currentNome}
             onChange={(e) => {
               setTouched(true);
@@ -60,12 +61,13 @@ export function PerfilDados() {
             placeholder="Seu nome completo"
             className={inputClass}
           />
-          {erro && <p className="text-red-500 text-xs mt-1">{erro}</p>}
+          {erro && <p className="text-red-600 text-xs mt-1">{erro}</p>}
         </div>
 
         <div className="space-y-1.5">
-          <label className={labelClass}>E-mail</label>
+          <label htmlFor="perfil-e-mail" className={labelClass}>E-mail</label>
           <Input
+            id="perfil-e-mail"
             value={currentEmail}
             onChange={(e) => {
               setTouched(true);
@@ -80,7 +82,7 @@ export function PerfilDados() {
         <Button
           type="submit"
           disabled={isPending || !isDirty}
-          className="w-full h-10 bg-cyan-600 hover:bg-cyan-500 text-white font-medium"
+          className="w-full h-10 bg-cyan-700 hover:bg-cyan-800 text-white font-medium"
         >
           {isPending ? (
             <>
@@ -91,7 +93,7 @@ export function PerfilDados() {
             "Salvar alterações"
           )}
         </Button>
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-slate-500">
           {isPending
             ? "Salvando dados..."
             : isDirty

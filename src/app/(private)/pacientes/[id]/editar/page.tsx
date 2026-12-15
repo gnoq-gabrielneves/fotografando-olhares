@@ -24,7 +24,7 @@ export default function EditarPacientePage() {
       <div className="space-y-4">
         <button
           onClick={() => router.push(`/pacientes/${id}`)}
-          className="flex items-center gap-1.5 text-slate-400 hover:text-slate-600 text-sm transition-colors"
+          className="flex items-center gap-1.5 text-slate-500 hover:text-slate-600 text-sm transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           Voltar para o paciente
@@ -54,7 +54,7 @@ export default function EditarPacientePage() {
         ) : data ? (
           <EditarPacienteForm paciente={data as unknown as PacienteDetalhado} />
         ) : (
-          <p className="text-slate-400 text-sm">Paciente não encontrado.</p>
+          <p className="text-slate-500 text-sm">Paciente não encontrado.</p>
         )}
       </div>
     </div>

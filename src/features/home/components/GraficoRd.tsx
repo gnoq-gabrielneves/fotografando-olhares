@@ -26,7 +26,7 @@ export function GraficoRD() {
       {isLoading ? (
         <ChartLoading />
       ) : !data?.length ? (
-        <div className="h-64 flex items-center justify-center text-sm text-slate-400">
+        <div className="h-64 flex items-center justify-center text-sm text-slate-500">
           Nenhum laudo emitido
         </div>
       ) : (

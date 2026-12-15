@@ -96,7 +96,7 @@ export function LaudosTabela() {
               <TableRow className="border-slate-200">
                 <TableCell
                   colSpan={5}
-                  className="text-center py-12 text-slate-400"
+                  className="text-center py-12 text-slate-500"
                 >
                   Nenhum laudo encontrado
                 </TableCell>
@@ -141,8 +141,9 @@ export function LaudosTabela() {
                           e.stopPropagation();
                           router.push(`/laudos/${laudo.id}/editar`);
                         }}
-                        className="h-8 w-8 p-0 text-slate-400 hover:text-cyan-700 hover:bg-cyan-50"
+                        className="h-8 w-8 p-0 text-slate-500 hover:text-cyan-700 hover:bg-cyan-50"
                         title="Editar laudo"
+                        aria-label="Editar laudo"
                       >
                         <Pencil className="w-4 h-4" />
                       </Button>
@@ -153,8 +154,9 @@ export function LaudosTabela() {
                           e.stopPropagation();
                           router.push(`/pacientes/${laudo.pacientes?.id}`);
                         }}
-                        className="h-8 w-8 p-0 text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+                        className="h-8 w-8 p-0 text-slate-500 hover:text-slate-700 hover:bg-slate-100"
                         title="Ver paciente"
+                        aria-label="Ver paciente"
                       >
                         <ArrowRight className="w-4 h-4" />
                       </Button>
@@ -179,6 +181,7 @@ export function LaudosTabela() {
               variant="outline"
               size="sm"
               disabled={page === 1}
+              aria-label="Página anterior"
               onClick={() => setPage(page - 1)}
               className="h-8 w-8 p-0 bg-white border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40"
             >
@@ -188,6 +191,7 @@ export function LaudosTabela() {
               variant="outline"
               size="sm"
               disabled={page === totalPages}
+              aria-label="Próxima página"
               onClick={() => setPage(page + 1)}
               className="h-8 w-8 p-0 bg-white border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40"
             >

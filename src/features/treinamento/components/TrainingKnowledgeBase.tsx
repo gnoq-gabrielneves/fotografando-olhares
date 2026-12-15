@@ -88,14 +88,14 @@ function FlowCard({ item }: { item: Extract<SearchableItem, { section: "fluxo" }
     <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
       <div className="mb-4 flex items-center gap-3">
         <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-cyan-100 bg-cyan-50">
-          <item.icon className="h-4 w-4 text-cyan-600" />
+          <item.icon className="h-4 w-4 text-cyan-700" />
         </div>
         <h3 className="text-sm font-semibold text-slate-800">{item.title}</h3>
       </div>
       <ul className="space-y-3">
         {item.items.map((entry) => (
           <li key={entry} className="flex gap-2 text-sm text-slate-600">
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-600" />
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-700" />
             <span>{entry}</span>
           </li>
         ))}
@@ -186,7 +186,7 @@ export function TrainingKnowledgeBase() {
         </div>
 
         <div className="relative w-full lg:max-w-sm">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
           <Input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
@@ -199,7 +199,7 @@ export function TrainingKnowledgeBase() {
       <EnabledModulesPanel />
 
       {filteredItems.length === 0 ? (
-        <div className="rounded-xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-400 shadow-sm">
+        <div className="rounded-xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500 shadow-sm">
           Nenhum conteúdo encontrado para a busca atual.
         </div>
       ) : null}

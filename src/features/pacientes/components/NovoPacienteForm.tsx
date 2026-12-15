@@ -93,7 +93,7 @@ const initialForm: FormData = {
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex items-center gap-3 pt-2">
-      <span className="text-xs font-medium text-cyan-600 uppercase tracking-wider whitespace-nowrap">
+      <span className="text-xs font-medium text-cyan-700 uppercase tracking-wider whitespace-nowrap">
         {children}
       </span>
       <div className="h-px bg-slate-200 flex-1" />
@@ -102,11 +102,11 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
 }
 
 const inputClass =
-  "w-full bg-white border border-slate-200 text-slate-800 placeholder:text-slate-400 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 rounded-md px-3 h-10 text-sm outline-none";
+  "w-full bg-white border border-slate-200 text-slate-800 placeholder:text-slate-500 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 rounded-md px-3 h-10 text-sm outline-none";
 const labelClass = "text-slate-600 text-xs mb-1.5 block";
-const errClass = "text-red-500 text-xs mt-1";
+const errClass = "text-red-600 text-xs mt-1";
 const fieldClass =
-  "bg-white border-slate-200 text-slate-800 placeholder:text-slate-400 focus-visible:ring-cyan-500 h-10 w-full";
+  "bg-white border-slate-200 text-slate-800 placeholder:text-slate-500 focus-visible:ring-cyan-500 h-10 w-full";
 
 export function NovoPacienteForm({ onSuccess }: Props) {
   const queryClient = useQueryClient();
@@ -199,8 +199,9 @@ export function NovoPacienteForm({ onSuccess }: Props) {
         <SectionTitle>Dados pessoais</SectionTitle>
 
         <div className="space-y-1.5">
-          <label className={labelClass}>Nome completo *</label>
+          <label htmlFor="novo-paciente-nome-completo" className={labelClass}>Nome completo *</label>
           <Input
+            id="novo-paciente-nome-completo"
             value={form.nome_completo}
             onChange={(e) => set("nome_completo", e.target.value)}
             placeholder="Nome completo do paciente"
@@ -213,12 +214,12 @@ export function NovoPacienteForm({ onSuccess }: Props) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <label className={labelClass}>Sexo *</label>
+            <label htmlFor="novo-paciente-sexo" className={labelClass}>Sexo *</label>
             <Select
               value={form.sexo}
               onValueChange={(v) => set("sexo", v as "M" | "F")}
             >
-              <SelectTrigger className={fieldClass}>
+              <SelectTrigger id="novo-paciente-sexo" className={fieldClass}>
                 <SelectValue placeholder="Selecione" />
               </SelectTrigger>
               <SelectContent
@@ -233,8 +234,9 @@ export function NovoPacienteForm({ onSuccess }: Props) {
           </div>
 
           <div className="space-y-1.5">
-            <label className={labelClass}>Data de nascimento</label>
+            <label htmlFor="novo-paciente-data-de-nascimento" className={labelClass}>Data de nascimento</label>
             <IMaskInput
+              id="novo-paciente-data-de-nascimento"
               mask="00/00/0000"
               placeholder="DD/MM/AAAA"
             className={inputClass}
@@ -247,8 +249,9 @@ export function NovoPacienteForm({ onSuccess }: Props) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <label className={labelClass}>CPF / CNS</label>
+            <label htmlFor="novo-paciente-cpf-cns" className={labelClass}>CPF / CNS</label>
             <IMaskInput
+              id="novo-paciente-cpf-cns"
               mask="000.000.000-00"
               placeholder="000.000.000-00"
               className={inputClass}
@@ -256,8 +259,9 @@ export function NovoPacienteForm({ onSuccess }: Props) {
             />
           </div>
           <div className="space-y-1.5">
-            <label className={labelClass}>Prontuário</label>
+            <label htmlFor="novo-paciente-prontuario" className={labelClass}>Prontuário</label>
             <Input
+              id="novo-paciente-prontuario"
               value={form.prontuario}
               onChange={(e) => set("prontuario", e.target.value)}
               placeholder="Nº do prontuário"
@@ -268,8 +272,9 @@ export function NovoPacienteForm({ onSuccess }: Props) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <label className={labelClass}>Nome da mãe</label>
+            <label htmlFor="novo-paciente-nome-da-mae" className={labelClass}>Nome da mãe</label>
             <Input
+              id="novo-paciente-nome-da-mae"
               value={form.nome_mae}
               onChange={(e) => set("nome_mae", e.target.value)}
               placeholder="Nome completo da mãe"
@@ -277,8 +282,9 @@ export function NovoPacienteForm({ onSuccess }: Props) {
             />
           </div>
           <div className="space-y-1.5">
-            <label className={labelClass}>Telefone</label>
+            <label htmlFor="novo-paciente-telefone" className={labelClass}>Telefone</label>
             <Input
+              id="novo-paciente-telefone"
               value={form.telefone}
               onChange={(e) => set("telefone", e.target.value)}
               placeholder="Telefone do paciente"
@@ -288,8 +294,9 @@ export function NovoPacienteForm({ onSuccess }: Props) {
         </div>
 
         <div className="space-y-1.5">
-          <label className={labelClass}>Endereço</label>
+          <label htmlFor="novo-paciente-endereco" className={labelClass}>Endereço</label>
           <Input
+            id="novo-paciente-endereco"
             value={form.endereco}
             onChange={(e) => set("endereco", e.target.value)}
             placeholder="Endereço completo do paciente"
@@ -298,12 +305,12 @@ export function NovoPacienteForm({ onSuccess }: Props) {
         </div>
 
         <div className="space-y-1.5">
-          <label className={labelClass}>Local de atendimento</label>
+          <label htmlFor="novo-paciente-local-de-atendimento" className={labelClass}>Local de atendimento</label>
           <Select
             value={form.local_atendimento_id}
             onValueChange={(v) => set("local_atendimento_id", v)}
           >
-            <SelectTrigger className={fieldClass}>
+            <SelectTrigger id="novo-paciente-local-de-atendimento" className={fieldClass}>
               <SelectValue placeholder="Selecione o local" />
             </SelectTrigger>
             <SelectContent
@@ -321,14 +328,14 @@ export function NovoPacienteForm({ onSuccess }: Props) {
 
         {hasOftalmo ? (
           <div className="space-y-1.5">
-            <label className={labelClass}>Status operacional</label>
+            <label htmlFor="novo-paciente-status-operacional" className={labelClass}>Status operacional</label>
             <Select
               value={form.status_operacional}
               onValueChange={(v) =>
                 set("status_operacional", v as PacienteStatusOperacional)
               }
             >
-              <SelectTrigger className={fieldClass}>
+              <SelectTrigger id="novo-paciente-status-operacional" className={fieldClass}>
                 <SelectValue placeholder="Selecione o status" />
               </SelectTrigger>
               <SelectContent
@@ -351,24 +358,25 @@ export function NovoPacienteForm({ onSuccess }: Props) {
         <SectionTitle>Dados gerais</SectionTitle>
 
         <div className="space-y-1.5">
-          <label className={labelClass}>Medicamentos em uso</label>
+          <label htmlFor="novo-paciente-medicamentos-em-uso" className={labelClass}>Medicamentos em uso</label>
           <textarea
+            id="novo-paciente-medicamentos-em-uso"
             value={form.medicamentos_em_uso}
             onChange={(e) => set("medicamentos_em_uso", e.target.value)}
             placeholder="Liste os medicamentos e doses..."
             rows={3}
-            className="w-full bg-white border border-slate-200 text-slate-800 placeholder:text-slate-400 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 rounded-md px-3 py-2 text-sm resize-none outline-none"
+            className="w-full bg-white border border-slate-200 text-slate-800 placeholder:text-slate-500 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 rounded-md px-3 py-2 text-sm resize-none outline-none"
           />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <label className={labelClass}>Zona</label>
+            <label htmlFor="novo-paciente-zona" className={labelClass}>Zona</label>
             <Select
               value={form.zona}
               onValueChange={(v) => set("zona", v as Zona)}
             >
-              <SelectTrigger className={fieldClass}>
+              <SelectTrigger id="novo-paciente-zona" className={fieldClass}>
                 <SelectValue placeholder="Selecione" />
               </SelectTrigger>
               <SelectContent
@@ -405,7 +413,7 @@ export function NovoPacienteForm({ onSuccess }: Props) {
       </div>
 
       {isLoadingModules ? (
-        <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-400">
+        <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-500">
           Verificando módulos clínicos da organização...
         </div>
       ) : null}
@@ -416,14 +424,14 @@ export function NovoPacienteForm({ onSuccess }: Props) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className={labelClass}>Tempo de diagnóstico DM</label>
+              <label htmlFor="novo-paciente-tempo-de-diagnostico-dm" className={labelClass}>Tempo de diagnóstico DM</label>
               <Select
                 value={form.tempo_diagnostico_dm}
                 onValueChange={(v) =>
                   set("tempo_diagnostico_dm", v as TempoDiagnostico)
                 }
               >
-                <SelectTrigger className={fieldClass}>
+                <SelectTrigger id="novo-paciente-tempo-de-diagnostico-dm" className={fieldClass}>
                   <SelectValue placeholder="Selecione" />
                 </SelectTrigger>
                 <SelectContent
@@ -439,14 +447,14 @@ export function NovoPacienteForm({ onSuccess }: Props) {
             </div>
 
             <div className="space-y-1.5">
-              <label className={labelClass}>Tempo de diagnóstico HAS</label>
+              <label htmlFor="novo-paciente-tempo-de-diagnostico-has" className={labelClass}>Tempo de diagnóstico HAS</label>
               <Select
                 value={form.tempo_diagnostico_has}
                 onValueChange={(v) =>
                   set("tempo_diagnostico_has", v as TempoDiagnostico)
                 }
               >
-                <SelectTrigger className={fieldClass}>
+                <SelectTrigger id="novo-paciente-tempo-de-diagnostico-has" className={fieldClass}>
                   <SelectValue placeholder="Selecione" />
                 </SelectTrigger>
                 <SelectContent
@@ -468,12 +476,14 @@ export function NovoPacienteForm({ onSuccess }: Props) {
                   value={form.av_od}
                   onChange={(e) => set("av_od", e.target.value)}
                   placeholder="OD"
+                  aria-label="Acuidade visual do olho direito (OD)"
                   className={fieldClass}
                 />
                 <Input
                   value={form.av_oe}
                   onChange={(e) => set("av_oe", e.target.value)}
                   placeholder="OE"
+                  aria-label="Acuidade visual do olho esquerdo (OE)"
                   className={fieldClass}
                 />
               </div>
@@ -506,7 +516,7 @@ export function NovoPacienteForm({ onSuccess }: Props) {
           </div>
 
           <div className="space-y-1.5">
-            <label className={labelClass}>
+            <label htmlFor="novo-paciente-ha-quanto-tempo-fez-exame-oftalmologico" className={labelClass}>
               Há quanto tempo fez exame oftalmológico?
             </label>
             <Select
@@ -515,7 +525,7 @@ export function NovoPacienteForm({ onSuccess }: Props) {
                 set("qt_tempo_ultimo_exame", v as TempoUltimoExame)
               }
             >
-              <SelectTrigger className={fieldClass}>
+              <SelectTrigger id="novo-paciente-ha-quanto-tempo-fez-exame-oftalmologico" className={fieldClass}>
                 <SelectValue placeholder="Selecione" />
               </SelectTrigger>
               <SelectContent
@@ -545,11 +555,11 @@ export function NovoPacienteForm({ onSuccess }: Props) {
           onChange={(e) => set("outras_obs", e.target.value)}
           placeholder="Observações adicionais sobre o paciente..."
           rows={3}
-          className="w-full bg-white border border-slate-200 text-slate-800 placeholder:text-slate-400 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 rounded-md px-3 py-2 text-sm resize-none outline-none"
+          className="w-full bg-white border border-slate-200 text-slate-800 placeholder:text-slate-500 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 rounded-md px-3 py-2 text-sm resize-none outline-none"
         />
       </div>
 
-      <p className="text-xs text-slate-400">
+      <p className="text-xs text-slate-500">
         {isPending
           ? "Cadastrando paciente..."
           : isDirty
@@ -560,7 +570,7 @@ export function NovoPacienteForm({ onSuccess }: Props) {
       <Button
         type="submit"
         disabled={isPending || !isDirty}
-        className="w-full h-11 bg-cyan-600 hover:bg-cyan-500 text-white font-medium transition-colors"
+        className="w-full h-11 bg-cyan-700 hover:bg-cyan-800 text-white font-medium transition-colors"
       >
         {isPending ? (
           <>

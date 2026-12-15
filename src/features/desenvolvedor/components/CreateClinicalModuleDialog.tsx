@@ -67,10 +67,11 @@ export function CreateClinicalModuleDialog() {
 
           <div className="space-y-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-slate-500">
+              <label htmlFor="modulo-nome-do-modulo" className="text-xs font-medium text-slate-500">
                 Nome do módulo
               </label>
               <Input
+                id="modulo-nome-do-modulo"
                 value={name}
                 onChange={(event) => handleNameChange(event.target.value)}
                 placeholder="Ex: Cardio"
@@ -80,10 +81,11 @@ export function CreateClinicalModuleDialog() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-slate-500">
+              <label htmlFor="modulo-identificador" className="text-xs font-medium text-slate-500">
                 Identificador
               </label>
               <Input
+                id="modulo-identificador"
                 value={id}
                 onChange={(event) => {
                   setIdTouched(true);
@@ -96,10 +98,11 @@ export function CreateClinicalModuleDialog() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-slate-500">
+              <label htmlFor="modulo-especialidade" className="text-xs font-medium text-slate-500">
                 Especialidade
               </label>
               <Input
+                id="modulo-especialidade"
                 value={specialty}
                 onChange={(event) => setSpecialty(event.target.value)}
                 placeholder="Cardiologia"
@@ -109,10 +112,11 @@ export function CreateClinicalModuleDialog() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-slate-500">
+              <label htmlFor="modulo-descricao" className="text-xs font-medium text-slate-500">
                 Descrição
               </label>
               <Input
+                id="modulo-descricao"
                 value={description}
                 onChange={(event) => setDescription(event.target.value)}
                 placeholder="Fluxos, documentos e indicadores de cardiologia."
@@ -133,7 +137,7 @@ export function CreateClinicalModuleDialog() {
             <Button
               type="submit"
               disabled={isPending}
-              className="bg-cyan-600 text-white hover:bg-cyan-500"
+              className="bg-cyan-700 text-white hover:bg-cyan-800"
             >
               {isPending ? (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />

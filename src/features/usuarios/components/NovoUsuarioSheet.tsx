@@ -18,7 +18,7 @@ export function NovoUsuarioSheet() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="bg-cyan-600 hover:bg-cyan-500 text-white gap-2 shadow-sm">
+        <Button className="bg-cyan-700 hover:bg-cyan-800 text-white gap-2 shadow-sm">
           <UserPlus className="w-4 h-4" />
           Novo usuário
         </Button>
@@ -28,11 +28,11 @@ export function NovoUsuarioSheet() {
         <div className="px-6 py-5 border-b border-slate-100">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-lg bg-cyan-50 border border-cyan-100 flex items-center justify-center shrink-0">
-              <UserPlus className="w-4 h-4 text-cyan-600" />
+              <UserPlus className="w-4 h-4 text-cyan-700" />
             </div>
             <div>
               <h2 className="text-sm font-semibold text-slate-800">Novo usuário</h2>
-              <p className="text-xs text-slate-400 mt-0.5">Crie uma conta para um membro da equipe</p>
+              <p className="text-xs text-slate-500 mt-0.5">Crie uma conta para um membro da equipe</p>
             </div>
           </div>
         </div>

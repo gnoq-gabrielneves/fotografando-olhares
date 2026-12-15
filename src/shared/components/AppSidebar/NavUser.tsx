@@ -62,7 +62,7 @@ export function NavUser() {
             >
               <Avatar className="w-8 h-8 border border-slate-200">
                 <AvatarImage src={profile.avatar_url || undefined} />
-                <AvatarFallback className="bg-cyan-50 text-cyan-600 text-xs font-medium">
+                <AvatarFallback className="bg-cyan-50 text-cyan-700 text-xs font-medium">
                   {initials}
                 </AvatarFallback>
               </Avatar>
@@ -70,11 +70,11 @@ export function NavUser() {
                 <span className="text-sm font-medium text-slate-800 truncate">
                   {formatDisplayTextOrDash(profile.full_name)}
                 </span>
-                <span className="text-xs text-cyan-600 truncate">
+                <span className="text-xs text-cyan-700 truncate">
                   {roleLabel}
                 </span>
               </div>
-              <ChevronsUpDown className="ml-auto w-4 h-4 text-slate-400" />
+              <ChevronsUpDown className="ml-auto w-4 h-4 text-slate-500" />
             </SidebarMenuButton>
           </DropdownMenuTrigger>
 
@@ -87,7 +87,7 @@ export function NavUser() {
             <DropdownMenuLabel className="flex items-center gap-2 p-2">
               <Avatar className="w-8 h-8 border border-slate-200">
                 <AvatarImage src={profile.avatar_url || undefined} />
-                <AvatarFallback className="bg-cyan-50 text-cyan-600 text-xs font-medium">
+                <AvatarFallback className="bg-cyan-50 text-cyan-700 text-xs font-medium">
                   {initials}
                 </AvatarFallback>
               </Avatar>
@@ -95,7 +95,7 @@ export function NavUser() {
                 <span className="text-sm font-medium text-slate-800 truncate">
                   {formatDisplayTextOrDash(profile.full_name)}
                 </span>
-                <span className="text-xs text-cyan-600 truncate">
+                <span className="text-xs text-cyan-700 truncate">
                   {roleLabel}
                 </span>
               </div>
@@ -107,7 +107,7 @@ export function NavUser() {
               onClick={() => router.push("/profile")}
               className="gap-2 cursor-pointer hover:bg-slate-100 focus:bg-slate-100 text-slate-700"
             >
-              <BadgeCheck className="w-4 h-4 text-slate-400" />
+              <BadgeCheck className="w-4 h-4 text-slate-500" />
               Meu perfil
             </DropdownMenuItem>
 
@@ -115,7 +115,7 @@ export function NavUser() {
 
             <DropdownMenuItem
               onClick={() => signOut()}
-              className="gap-2 cursor-pointer text-red-500 hover:bg-red-50 hover:text-red-500 focus:bg-red-50 focus:text-red-500"
+              className="gap-2 cursor-pointer text-red-600 hover:bg-red-50 hover:text-red-500 focus:bg-red-50 focus:text-red-500"
             >
               <LogOut className="w-4 h-4" />
               Sair

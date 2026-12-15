@@ -40,7 +40,7 @@ export const activityActionConfig: Record<string, ActivityActionConfig> = {
   paciente_criado: {
     icon: UserPlus,
     label: "Paciente cadastrado",
-    color: "text-cyan-600",
+    color: "text-cyan-700",
     bg: "bg-cyan-50",
     border: "border-cyan-200",
     text: "text-cyan-700",
@@ -56,7 +56,7 @@ export const activityActionConfig: Record<string, ActivityActionConfig> = {
   paciente_excluido: {
     icon: Trash2,
     label: "Paciente excluído",
-    color: "text-red-500",
+    color: "text-red-600",
     bg: "bg-red-50",
     border: "border-red-200",
     text: "text-red-700",
@@ -80,7 +80,7 @@ export const activityActionConfig: Record<string, ActivityActionConfig> = {
   usuario_criado: {
     icon: FileText,
     label: "Usuário criado",
-    color: "text-emerald-600",
+    color: "text-emerald-700",
     bg: "bg-emerald-50",
     border: "border-emerald-200",
     text: "text-emerald-700",

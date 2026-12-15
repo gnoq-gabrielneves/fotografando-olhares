@@ -76,9 +76,11 @@ export function PerfilAvatar() {
               )}
             </div>
             <button
+              type="button"
+              aria-label="Alterar foto de perfil"
               onClick={() => inputRef.current?.click()}
               disabled={isLoading}
-              className="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-cyan-600 hover:bg-cyan-500 text-white flex items-center justify-center shadow-md transition-colors disabled:opacity-50 border-2 border-white"
+              className="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-cyan-700 hover:bg-cyan-800 text-white flex items-center justify-center shadow-md transition-colors disabled:opacity-50 border-2 border-white"
             >
               {isLoading ? (
                 <Loader2 className="w-3 h-3 animate-spin" />
@@ -109,11 +111,11 @@ export function PerfilAvatar() {
             {formatDisplayTextOrDash(profile?.full_name)}
           </h2>
           <div className="flex flex-wrap items-center gap-3 mt-0.5">
-            <span className="text-sm text-slate-400">{user?.email}</span>
+            <span className="text-sm text-slate-500">{user?.email}</span>
             {memberSince && (
               <>
                 <span className="text-slate-300">·</span>
-                <span className="text-sm text-slate-400">Membro desde {memberSince}</span>
+                <span className="text-sm text-slate-500">Membro desde {memberSince}</span>
               </>
             )}
           </div>

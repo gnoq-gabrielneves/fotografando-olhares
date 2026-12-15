@@ -125,7 +125,7 @@ export function AppSidebar() {
           .filter((group) => group.items.length > 0)
           .map((group) => (
           <SidebarGroup key={group.label} className="py-1">
-            <SidebarGroupLabel className="text-[0.68rem] text-slate-400 uppercase tracking-wider px-2 mb-1">
+            <SidebarGroupLabel className="text-[0.68rem] text-slate-500 uppercase tracking-wider px-2 mb-1">
               {group.label}
             </SidebarGroupLabel>
             <NavMain

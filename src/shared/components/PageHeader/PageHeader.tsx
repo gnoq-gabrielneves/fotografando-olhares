@@ -29,7 +29,7 @@ export function PageHeader({
     >
       <div className="flex items-center gap-3 min-w-0">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-100 bg-cyan-50">
-          <Icon className="h-5 w-5 text-cyan-600" />
+          <Icon className="h-5 w-5 text-cyan-700" />
         </div>
         <div className="min-w-0">
           <div className="flex items-center gap-2">
@@ -39,7 +39,7 @@ export function PageHeader({
             {meta}
           </div>
           {description ? (
-            <p className="mt-0.5 text-sm text-slate-400">{description}</p>
+            <p className="mt-0.5 text-sm text-slate-500">{description}</p>
           ) : null}
         </div>
       </div>

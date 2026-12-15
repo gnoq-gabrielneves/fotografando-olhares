@@ -82,12 +82,12 @@ export function PacientesFiltros({
   return (
     <div className="flex flex-wrap gap-2 items-center">
       <div className="relative min-w-48 flex-1">
-        <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
+        <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-500" />
         <Input
           placeholder="Buscar por nome ou CPF/CNS..."
           value={busca}
           onChange={(e) => onBuscaChange(e.target.value)}
-          className="pl-8 h-9 text-sm bg-white border-slate-200 text-slate-800 placeholder:text-slate-400 focus-visible:ring-cyan-500"
+          className="pl-8 h-9 text-sm bg-white border-slate-200 text-slate-800 placeholder:text-slate-500 focus-visible:ring-cyan-500"
         />
       </div>
 
@@ -159,7 +159,7 @@ export function PacientesFiltros({
           <p className="text-xs font-medium text-slate-500 mb-3">Selecione o intervalo</p>
           <div className="flex flex-col sm:flex-row gap-4">
             <div>
-              <p className="text-xs text-slate-400 mb-1.5">De</p>
+              <p className="text-xs text-slate-500 mb-1.5">De</p>
               <Calendar
                 mode="single"
                 selected={toDate(dataInicio)}
@@ -169,7 +169,7 @@ export function PacientesFiltros({
               />
             </div>
             <div>
-              <p className="text-xs text-slate-400 mb-1.5">Até</p>
+              <p className="text-xs text-slate-500 mb-1.5">Até</p>
               <Calendar
                 mode="single"
                 selected={toDate(dataFim)}
@@ -182,7 +182,7 @@ export function PacientesFiltros({
           {temData && (
             <button
               onClick={limparDatas}
-              className="mt-3 text-xs text-slate-400 hover:text-slate-600 flex items-center gap-1"
+              className="mt-3 text-xs text-slate-500 hover:text-slate-600 flex items-center gap-1"
             >
               <X className="w-3 h-3" /> Limpar datas
             </button>
