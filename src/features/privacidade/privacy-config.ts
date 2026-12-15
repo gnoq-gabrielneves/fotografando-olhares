@@ -10,16 +10,16 @@ export const PRIVACY_CONFIG = {
   /** Data da última revisão, em texto (dd/mm/aaaa). */
   ultimaAtualizacao: "15/12/2026",
   controlador: {
-    nome: "A definir (instituição responsável pelo programa de triagem)",
-    cnpj: "A definir",
+    nome: "Sociedade Mineira de Cultura, mantenedora da Pontifícia Universidade Católica de Minas Gerais (PUC Minas)",
+    cnpj: "17.178.195/0014-81",
   },
   operador: {
     nome: "GNOQ – Global Node of Quantum (Gabriel Neves Oliveira Quintão e Cia Ltda)",
     cnpj: "57.738.857/0001-20",
   },
   encarregado: {
-    nome: "A definir",
-    email: "A definir",
+    nome: "Tripla Data Privacy, encarregada de proteção de dados da PUC Minas",
+    email: "dpo@pucminas.br",
   },
   /** Tempo de guarda dos registros clínicos. */
   retencao:

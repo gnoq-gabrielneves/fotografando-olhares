@@ -57,7 +57,17 @@ export function PoliticaPrivacidade() {
         <p>
           <strong>Encarregado (DPO):</strong>{" "}
           <Pending value={c.encarregado.nome} /> · E-mail:{" "}
-          <Pending value={c.encarregado.email} />.
+          {c.encarregado.email.startsWith(PRIVACY_PENDING_TEXT) ? (
+            <Pending value={c.encarregado.email} />
+          ) : (
+            <a
+              href={`mailto:${c.encarregado.email}`}
+              className="text-cyan-700 underline underline-offset-2 hover:text-cyan-800"
+            >
+              {c.encarregado.email}
+            </a>
+          )}
+          .
         </p>
       </Section>
 
