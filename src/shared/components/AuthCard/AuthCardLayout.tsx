@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 /** Moldura das telas públicas de autenticação (logo, card e rodapé). */
@@ -25,7 +26,13 @@ export function AuthCardLayout({ children }: { children: ReactNode }) {
         </div>
 
         <p className="text-center text-slate-500 text-xs mt-6">
-          ©2026 · Gabriel Neves
+          Desenvolvido por Gabriel Neves ·{" "}
+          <Link
+            href="/privacidade"
+            className="underline underline-offset-2 hover:text-slate-700"
+          >
+            Política de privacidade
+          </Link>
         </p>
       </div>
     </main>
