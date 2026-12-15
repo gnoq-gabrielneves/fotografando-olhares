@@ -6,6 +6,7 @@ import { Button } from "@/shared/components/ui/button";
 import { Input } from "@/shared/components/ui/input";
 import { useAvatarUpload } from "@/shared/hooks/use-avatar";
 import { toast } from "sonner";
+import { PRAZO_LAUDO_DIAS_PADRAO } from "@/shared/lib/clinical/rules";
 import {
   useClinicalSettings,
   useSalvarClinicalSettings,
@@ -17,6 +18,7 @@ type FormState = {
   clinic_city: string;
   physician_name: string;
   physician_crm: string;
+  prazo_laudo_dias: string;
 };
 
 const emptyForm: FormState = {
@@ -25,6 +27,7 @@ const emptyForm: FormState = {
   clinic_city: "",
   physician_name: "",
   physician_crm: "",
+  prazo_laudo_dias: String(PRAZO_LAUDO_DIAS_PADRAO),
 };
 
 const fieldClass =
@@ -49,6 +52,9 @@ export function ClinicalSettingsForm() {
       clinic_city: data.clinic_city ?? "",
       physician_name: data.physician_name ?? "",
       physician_crm: data.physician_crm ?? "",
+      prazo_laudo_dias: String(
+        data.prazo_laudo_dias ?? PRAZO_LAUDO_DIAS_PADRAO,
+      ),
           }
         : emptyForm,
     [data],
@@ -212,6 +218,23 @@ export function ClinicalSettingsForm() {
               placeholder="Dra. Nome Sobrenome"
               className={fieldClass}
             />
+          </div>
+          <div className="space-y-1.5">
+            <label className={labelClass}>Prazo para laudo (dias)</label>
+            <Input
+              type="number"
+              min={1}
+              max={365}
+              value={form.prazo_laudo_dias}
+              onChange={(event) =>
+                set("prazo_laudo_dias", event.target.value)
+              }
+              className={fieldClass}
+            />
+            <p className="text-xs text-slate-400">
+              Dias entre o cadastro e o laudo. Pacientes acima disso aparecem
+              como atrasados na fila.
+            </p>
           </div>
         </div>
 

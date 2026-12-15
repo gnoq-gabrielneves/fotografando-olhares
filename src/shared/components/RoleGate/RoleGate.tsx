@@ -29,7 +29,7 @@ export function RoleGate({ allowedRoles, children }: RoleGateProps) {
       <EmptyState
         icon={LockKeyhole}
         title="Acesso restrito"
-        description="Essa área está disponível apenas para administradores da organização."
+        description="Seu perfil não tem acesso a esta área. Fale com um administrador da organização se precisar."
         className="min-h-[320px]"
       />
     );

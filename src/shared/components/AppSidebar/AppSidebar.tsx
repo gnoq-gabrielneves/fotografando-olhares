@@ -19,6 +19,7 @@ import {
   ClipboardPlus,
   FileText,
   Home,
+  ListOrdered,
   Newspaper,
   Settings,
   ShieldCheck,
@@ -35,6 +36,7 @@ export function AppSidebar() {
     useOrganizationModules();
   const canManage = profile?.role === "admin" || profile?.role === "developer";
   const isDeveloper = profile?.role === "developer";
+  const canReport = canManage || profile?.role === "laudador";
   const enabledModuleIds = new Set(
     organizationModules?.map((module) => module.module_id) ?? [],
   );
@@ -48,6 +50,16 @@ export function AppSidebar() {
       label: "Operação clínica",
       items: [
         { title: "Pacientes", href: "/pacientes", icon: Users },
+        ...(canReport
+          ? [
+              {
+                title: "Fila de laudos",
+                href: "/fila",
+                icon: ListOrdered,
+                moduleId: "oftalmo" as const,
+              },
+            ]
+          : []),
         {
           title: "Laudos",
           href: "/laudos",

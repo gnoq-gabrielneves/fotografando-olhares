@@ -20,6 +20,16 @@ export const ACTIVE_PENDING_PATIENT_STATUSES = [
   "encaminhado",
 ] as const satisfies readonly PacienteStatusOperacional[];
 
+/** Status em que o paciente ainda espera o primeiro laudo (fila do laudador). */
+export const AWAITING_LAUDO_STATUSES = [
+  "cadastrado",
+  "imagem_capturada",
+  "aguardando_laudo",
+] as const satisfies readonly PacienteStatusOperacional[];
+
+/** Prazo padrão entre cadastro e laudo quando a organização não configurou. */
+export const PRAZO_LAUDO_DIAS_PADRAO = 7;
+
 export function isActivePendingPatientStatus(
   status: PacienteStatusOperacional,
 ) {
@@ -82,6 +92,8 @@ export const TRAINING_WORKFLOWS: TrainingWorkflow[] = [
     title: "Acompanhamento",
     icon: ListChecks,
     items: [
+      "Use a Fila de laudos para laudar na ordem de espera: \"Próximo paciente\" reserva o paciente por 2 horas para que outro laudador não pegue o mesmo caso.",
+      "Pacientes que passam do prazo de laudo (definido em Configurações) aparecem como atrasados na fila e na home.",
       "Use filtros de status em Pacientes para localizar pendências.",
       "Use Relatórios para acompanhar distribuição da esteira e tempo médio até laudo.",
       "Use Encaminhado e Resolvido para controlar ações posteriores ao laudo.",
