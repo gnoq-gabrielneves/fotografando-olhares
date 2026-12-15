@@ -43,7 +43,7 @@ export function ResetForm() {
     return (
       <div className="text-center space-y-4">
         <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-cyan-50 border border-cyan-200">
-          <CheckCircle className="w-6 h-6 text-cyan-600" />
+          <CheckCircle className="w-6 h-6 text-cyan-700" />
         </div>
         <div>
           <h2 className="text-lg font-medium text-slate-800">
@@ -52,16 +52,16 @@ export function ResetForm() {
           <p className="text-slate-500 text-sm mt-1">
             Enviamos um link de recuperação para
           </p>
-          <p className="text-cyan-600 text-sm font-medium">
+          <p className="text-cyan-700 text-sm font-medium">
             {getValues("email")}
           </p>
         </div>
-        <p className="text-slate-400 text-xs">
+        <p className="text-slate-500 text-xs">
           Verifique sua caixa de entrada e a pasta de spam.
         </p>
         <a
           href="/login"
-          className="inline-flex items-center gap-1 text-xs text-cyan-600 hover:text-cyan-500 transition-colors mt-2"
+          className="inline-flex items-center gap-1 text-xs text-cyan-700 hover:text-cyan-800 transition-colors mt-2"
         >
           <ArrowLeft className="w-3 h-3" />
           Voltar para o login
@@ -81,19 +81,20 @@ export function ResetForm() {
 
       {/* E-mail */}
       <div className="space-y-2">
-        <label className="text-slate-600 text-sm font-medium">E-mail</label>
+        <label htmlFor="reset-e-mail" className="text-slate-600 text-sm font-medium">E-mail</label>
         <div className="relative">
-          <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+          <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
           <Input
+            id="reset-e-mail"
             {...register("email")}
             type="email"
             placeholder="seu@email.com"
             disabled={isSubmitting}
-            className="pl-10 bg-white border-slate-200 text-slate-900 placeholder:text-slate-400 focus-visible:ring-cyan-500 focus-visible:border-cyan-500 h-11"
+            className="pl-10 bg-white border-slate-200 text-slate-900 placeholder:text-slate-500 focus-visible:ring-cyan-500 focus-visible:border-cyan-500 h-11"
           />
         </div>
         {errors.email && (
-          <p className="text-red-500 text-xs">{errors.email.message}</p>
+          <p className="text-red-600 text-xs">{errors.email.message}</p>
         )}
       </div>
 
@@ -107,7 +108,7 @@ export function ResetForm() {
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="w-full h-11 bg-cyan-600 hover:bg-cyan-500 text-white font-medium transition-colors"
+        className="w-full h-11 bg-cyan-700 hover:bg-cyan-800 text-white font-medium transition-colors"
       >
         {isSubmitting ? (
           <>
@@ -121,7 +122,7 @@ export function ResetForm() {
 
       <a
         href="/login"
-        className="flex items-center justify-center gap-1 text-xs text-slate-400 hover:text-slate-600 transition-colors"
+        className="flex items-center justify-center gap-1 text-xs text-slate-500 hover:text-slate-600 transition-colors"
       >
         <ArrowLeft className="w-3 h-3" />
         Voltar para o login

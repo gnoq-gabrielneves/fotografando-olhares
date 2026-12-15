@@ -31,7 +31,7 @@ const emptyForm: FormState = {
 };
 
 const fieldClass =
-  "h-10 w-full border-slate-200 bg-white text-slate-800 placeholder:text-slate-400 focus-visible:ring-cyan-500";
+  "h-10 w-full border-slate-200 bg-white text-slate-800 placeholder:text-slate-500 focus-visible:ring-cyan-500";
 const labelClass = "text-xs font-medium text-slate-500";
 
 export function ClinicalSettingsForm() {
@@ -119,8 +119,9 @@ export function ClinicalSettingsForm() {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5 sm:col-span-2">
-            <label className={labelClass}>Nome da clínica ou hospital</label>
+            <label htmlFor="config-nome-da-clinica-ou-hospital" className={labelClass}>Nome da clínica ou hospital</label>
             <Input
+              id="config-nome-da-clinica-ou-hospital"
               value={form.clinic_name}
               onChange={(event) => set("clinic_name", event.target.value)}
               placeholder="Ex: Clínica Médica São Lucas"
@@ -135,7 +136,7 @@ export function ClinicalSettingsForm() {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={form.clinic_logo_url}
-                    alt=""
+                    alt="Logo atual da clínica"
                     className="h-full w-full rounded-lg object-contain p-2"
                   />
                 ) : (
@@ -152,7 +153,7 @@ export function ClinicalSettingsForm() {
                     className="bg-white"
                     asChild
                   >
-                    <label className="cursor-pointer">
+                    <label className="cursor-pointer has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-cyan-500">
                       {isUploading ? (
                         <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                       ) : (
@@ -162,7 +163,7 @@ export function ClinicalSettingsForm() {
                       <input
                         type="file"
                         accept="image/*"
-                        className="hidden"
+                        className="sr-only"
                         onChange={handleLogoFile}
                       />
                     </label>
@@ -193,8 +194,9 @@ export function ClinicalSettingsForm() {
             </div>
           </div>
           <div className="space-y-1.5">
-            <label className={labelClass}>Cidade da emissão</label>
+            <label htmlFor="config-cidade-da-emissao" className={labelClass}>Cidade da emissão</label>
             <Input
+              id="config-cidade-da-emissao"
               value={form.clinic_city}
               onChange={(event) => set("clinic_city", event.target.value)}
               placeholder="Ex: Fortaleza"
@@ -202,8 +204,9 @@ export function ClinicalSettingsForm() {
             />
           </div>
           <div className="space-y-1.5">
-            <label className={labelClass}>CRM da médica</label>
+            <label htmlFor="config-crm-da-medica" className={labelClass}>CRM da médica</label>
             <Input
+              id="config-crm-da-medica"
               value={form.physician_crm}
               onChange={(event) => set("physician_crm", event.target.value)}
               placeholder="Ex: CRM-CE 00000"
@@ -211,8 +214,9 @@ export function ClinicalSettingsForm() {
             />
           </div>
           <div className="space-y-1.5 sm:col-span-2">
-            <label className={labelClass}>Nome da médica responsável</label>
+            <label htmlFor="config-nome-da-medica-responsavel" className={labelClass}>Nome da médica responsável</label>
             <Input
+              id="config-nome-da-medica-responsavel"
               value={form.physician_name}
               onChange={(event) => set("physician_name", event.target.value)}
               placeholder="Dra. Nome Sobrenome"
@@ -220,8 +224,9 @@ export function ClinicalSettingsForm() {
             />
           </div>
           <div className="space-y-1.5">
-            <label className={labelClass}>Prazo para laudo (dias)</label>
+            <label htmlFor="config-prazo-para-laudo-dias" className={labelClass}>Prazo para laudo (dias)</label>
             <Input
+              id="config-prazo-para-laudo-dias"
               type="number"
               min={1}
               max={365}
@@ -231,14 +236,14 @@ export function ClinicalSettingsForm() {
               }
               className={fieldClass}
             />
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-500">
               Dias entre o cadastro e o laudo. Pacientes acima disso aparecem
               como atrasados na fila.
             </p>
           </div>
         </div>
 
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-slate-500">
           {isPending
             ? "Salvando configurações..."
             : isDirty
@@ -249,7 +254,7 @@ export function ClinicalSettingsForm() {
         <Button
           type="submit"
           disabled={isBusy || !isDirty}
-          className="bg-cyan-600 text-white hover:bg-cyan-500"
+          className="bg-cyan-700 text-white hover:bg-cyan-800"
         >
           {isBusy ? (
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -261,7 +266,7 @@ export function ClinicalSettingsForm() {
       </section>
 
       <aside className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-        <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+        <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
           Prévia do cabeçalho
         </p>
         <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-4">

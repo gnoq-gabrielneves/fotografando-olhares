@@ -47,38 +47,42 @@ export function LoginForm() {
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
       {/* E-mail */}
       <div className="space-y-2">
-        <label className="text-slate-600 text-sm font-medium">E-mail</label>
+        <label htmlFor="login-e-mail" className="text-slate-600 text-sm font-medium">E-mail</label>
         <div className="relative">
-          <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+          <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
           <Input
+            id="login-e-mail"
             {...register("email")}
             type="email"
             placeholder="seu@email.com"
             disabled={isSubmitting}
-            className="pl-10 bg-white border-slate-200 text-slate-900 placeholder:text-slate-400 focus-visible:ring-cyan-500 focus-visible:border-cyan-500 h-11"
+            className="pl-10 bg-white border-slate-200 text-slate-900 placeholder:text-slate-500 focus-visible:ring-cyan-500 focus-visible:border-cyan-500 h-11"
           />
         </div>
         {errors.email && (
-          <p className="text-red-500 text-xs">{errors.email.message}</p>
+          <p className="text-red-600 text-xs">{errors.email.message}</p>
         )}
       </div>
 
       {/* Senha */}
       <div className="space-y-2">
-        <label className="text-slate-600 text-sm font-medium">Senha</label>
+        <label htmlFor="login-senha" className="text-slate-600 text-sm font-medium">Senha</label>
         <div className="relative">
-          <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+          <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
           <Input
+            id="login-senha"
             {...register("password")}
             type={showPassword ? "text" : "password"}
             placeholder="••••••••"
             disabled={isSubmitting}
-            className="pl-10 pr-10 bg-white border-slate-200 text-slate-900 placeholder:text-slate-400 focus-visible:ring-cyan-500 focus-visible:border-cyan-500 h-11"
+            className="pl-10 pr-10 bg-white border-slate-200 text-slate-900 placeholder:text-slate-500 focus-visible:ring-cyan-500 focus-visible:border-cyan-500 h-11"
           />
           <button
             type="button"
             onClick={() => setShowPassword((prev) => !prev)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
+            aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+            aria-pressed={showPassword}
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-600 transition-colors"
           >
             {showPassword ? (
               <EyeOff className="w-4 h-4" />
@@ -88,7 +92,7 @@ export function LoginForm() {
           </button>
         </div>
         {errors.password && (
-          <p className="text-red-500 text-xs">{errors.password.message}</p>
+          <p className="text-red-600 text-xs">{errors.password.message}</p>
         )}
       </div>
 
@@ -96,7 +100,7 @@ export function LoginForm() {
       <div className="flex justify-end">
         <a
           href="/esqueci-senha"
-          className="text-xs text-cyan-600 hover:text-cyan-500 transition-colors"
+          className="text-xs text-cyan-700 hover:text-cyan-800 transition-colors"
         >
           Esqueci minha senha
         </a>
@@ -113,7 +117,7 @@ export function LoginForm() {
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="w-full h-11 bg-cyan-600 hover:bg-cyan-500 text-white font-medium transition-colors mt-2"
+        className="w-full h-11 bg-cyan-700 hover:bg-cyan-800 text-white font-medium transition-colors mt-2"
       >
         {isSubmitting ? (
           <>

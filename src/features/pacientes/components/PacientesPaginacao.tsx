@@ -30,6 +30,7 @@ export function PacientesPaginacao({
           variant="outline"
           size="sm"
           disabled={page === 1}
+          aria-label="Página anterior"
           onClick={() => onPageChange(page - 1)}
           className="h-8 w-8 p-0 bg-white border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40"
         >
@@ -39,6 +40,7 @@ export function PacientesPaginacao({
           variant="outline"
           size="sm"
           disabled={page === totalPages}
+          aria-label="Próxima página"
           onClick={() => onPageChange(page + 1)}
           className="h-8 w-8 p-0 bg-white border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40"
         >

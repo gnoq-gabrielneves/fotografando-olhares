@@ -47,7 +47,7 @@ export function OrganizationSwitcher() {
 
   return (
     <div className="px-2 pb-3">
-      <div className="flex items-center gap-2 px-2 pb-1.5 text-[0.68rem] font-medium uppercase tracking-wider text-slate-400">
+      <div className="flex items-center gap-2 px-2 pb-1.5 text-[0.68rem] font-medium uppercase tracking-wider text-slate-500">
         <Building2 className="h-3.5 w-3.5" />
         Organização
       </div>

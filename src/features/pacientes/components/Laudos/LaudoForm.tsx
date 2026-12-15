@@ -81,7 +81,7 @@ const resultados: { value: ResultadoRD; activeClass: string }[] = [
 ];
 
 const inputClass =
-  "w-full bg-white border border-slate-200 text-slate-800 placeholder:text-slate-400 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 rounded-md px-3 h-10 text-sm outline-none";
+  "w-full bg-white border border-slate-200 text-slate-800 placeholder:text-slate-500 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 rounded-md px-3 h-10 text-sm outline-none";
 const labelClass = "text-slate-600 text-xs mb-1.5 block";
 const sectionTitleClass = "text-sm font-semibold text-slate-800";
 
@@ -279,7 +279,7 @@ export function LaudoForm({ pacienteId, laudo, returnTo }: Props) {
       <section className="space-y-3">
         <div>
           <h2 className={sectionTitleClass}>Avaliação por olho</h2>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-500">
             Classificação internacional de retinopatia diabética.
             {isLaudoLegado
               ? " Este laudo foi registrado antes da avaliação por olho; preencher é opcional."
@@ -346,7 +346,7 @@ export function LaudoForm({ pacienteId, laudo, returnTo }: Props) {
           })}
         </div>
         {erros.conduta ? (
-          <p className="text-xs text-red-500">{erros.conduta}</p>
+          <p className="text-xs text-red-600">{erros.conduta}</p>
         ) : null}
       </section>
 
@@ -360,7 +360,7 @@ export function LaudoForm({ pacienteId, laudo, returnTo }: Props) {
             </span>
           ) : null}
         </div>
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-slate-500">
           Usado nos relatórios. Troque se houver retinopatia hipertensiva ou
           outra alteração.
         </p>
@@ -388,14 +388,15 @@ export function LaudoForm({ pacienteId, laudo, returnTo }: Props) {
           })}
         </div>
         {erros.resultado_rd && (
-          <p className="text-red-500 text-xs mt-1">{erros.resultado_rd}</p>
+          <p className="text-red-600 text-xs mt-1">{erros.resultado_rd}</p>
         )}
       </section>
 
       <section className="grid gap-4 sm:grid-cols-3">
         <div className="space-y-1.5">
-          <label className={labelClass}>Data do laudo *</label>
+          <label htmlFor="laudo-data-do-laudo" className={labelClass}>Data do laudo *</label>
           <IMaskInput
+            id="laudo-data-do-laudo"
             mask="00/00/0000"
             placeholder="DD/MM/AAAA"
             value={dataLaudoDisplay}
@@ -409,13 +410,14 @@ export function LaudoForm({ pacienteId, laudo, returnTo }: Props) {
             }}
           />
           {erros.data_laudo && (
-            <p className="text-red-500 text-xs mt-1">{erros.data_laudo}</p>
+            <p className="text-red-600 text-xs mt-1">{erros.data_laudo}</p>
           )}
         </div>
 
         <div className="space-y-1.5">
-          <label className={labelClass}>Retorno / atendimento até</label>
+          <label htmlFor="laudo-retorno-atendimento-ate" className={labelClass}>Retorno / atendimento até</label>
           <IMaskInput
+            id="laudo-retorno-atendimento-ate"
             mask="00/00/0000"
             placeholder="DD/MM/AAAA"
             value={retornoDisplay}
@@ -432,14 +434,15 @@ export function LaudoForm({ pacienteId, laudo, returnTo }: Props) {
               );
             }}
           />
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-500">
             Calculado pela conduta a partir da data do laudo.
           </p>
         </div>
 
         <div className="space-y-1.5">
-          <label className={labelClass}>Dilatação</label>
+          <label htmlFor="laudo-dilatacao" className={labelClass}>Dilatação</label>
           <IMaskInput
+            id="laudo-dilatacao"
             mask="0x"
             placeholder="Ex: 3x"
             value={form.dilatacao}
@@ -450,17 +453,18 @@ export function LaudoForm({ pacienteId, laudo, returnTo }: Props) {
       </section>
 
       <section className="space-y-1.5">
-        <label className={labelClass}>Descrição / outras alterações</label>
+        <label htmlFor="laudo-descricao-outras-alteracoes" className={labelClass}>Descrição / outras alterações</label>
         <textarea
+          id="laudo-descricao-outras-alteracoes"
           value={form.descricao}
           onChange={(e) => atualizar({ descricao: e.target.value })}
           placeholder="Descreva os achados do laudo..."
           rows={5}
-          className="w-full bg-white border border-slate-200 text-slate-800 placeholder:text-slate-400 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 rounded-md px-3 py-2.5 text-sm resize-none outline-none"
+          className="w-full bg-white border border-slate-200 text-slate-800 placeholder:text-slate-500 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 rounded-md px-3 py-2.5 text-sm resize-none outline-none"
         />
       </section>
 
-      <p className="text-xs text-slate-400">
+      <p className="text-xs text-slate-500">
         {isPending
           ? isEditing
             ? "Atualizando laudo..."
@@ -482,7 +486,7 @@ export function LaudoForm({ pacienteId, laudo, returnTo }: Props) {
         <Button
           type="submit"
           disabled={isPending || !isDirty}
-          className="flex-1 h-11 bg-cyan-600 hover:bg-cyan-500 text-white font-medium"
+          className="flex-1 h-11 bg-cyan-700 hover:bg-cyan-800 text-white font-medium"
         >
           {isPending ? (
             <>

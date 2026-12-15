@@ -58,14 +58,14 @@ export function ExportarButton() {
           onClick={() => handleExportar("pacientes")}
           className="gap-2 cursor-pointer hover:bg-slate-100 focus:bg-slate-100"
         >
-          <Download className="w-4 h-4 text-slate-400" />
+          <Download className="w-4 h-4 text-slate-500" />
           Exportar pacientes
         </DropdownMenuItem>
         <DropdownMenuItem
           onClick={() => handleExportar("laudos")}
           className="gap-2 cursor-pointer hover:bg-slate-100 focus:bg-slate-100"
         >
-          <Download className="w-4 h-4 text-slate-400" />
+          <Download className="w-4 h-4 text-slate-500" />
           Exportar laudos
         </DropdownMenuItem>
       </DropdownMenuContent>

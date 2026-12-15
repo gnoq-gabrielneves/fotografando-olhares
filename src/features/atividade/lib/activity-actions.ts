@@ -32,13 +32,13 @@ const TONES = {
     text: "text-slate-600",
   },
   cyan: {
-    color: "text-cyan-600",
+    color: "text-cyan-700",
     bg: "bg-cyan-50",
     border: "border-cyan-200",
     text: "text-cyan-700",
   },
   red: {
-    color: "text-red-500",
+    color: "text-red-600",
     bg: "bg-red-50",
     border: "border-red-200",
     text: "text-red-700",
@@ -50,7 +50,7 @@ const TONES = {
     text: "text-violet-700",
   },
   emerald: {
-    color: "text-emerald-600",
+    color: "text-emerald-700",
     bg: "bg-emerald-50",
     border: "border-emerald-200",
     text: "text-emerald-700",

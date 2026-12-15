@@ -33,7 +33,7 @@ type Props = {
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex items-center gap-3 pt-2">
-      <span className="text-xs font-medium text-cyan-600 uppercase tracking-wider whitespace-nowrap">
+      <span className="text-xs font-medium text-cyan-700 uppercase tracking-wider whitespace-nowrap">
         {children}
       </span>
       <div className="h-px bg-slate-200 flex-1" />
@@ -42,9 +42,9 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
 }
 
 const inputClass =
-  "bg-white border-slate-200 text-slate-800 placeholder:text-slate-400 focus-visible:ring-cyan-500 h-10";
+  "bg-white border-slate-200 text-slate-800 placeholder:text-slate-500 focus-visible:ring-cyan-500 h-10";
 const labelClass = "text-slate-600 text-xs mb-1.5 block";
-const errClass = "text-red-500 text-xs mt-1";
+const errClass = "text-red-600 text-xs mt-1";
 
 const roles: { value: FormData["role"]; label: string; developerOnly?: boolean }[] = [
   { value: "developer", label: "Desenvolvedor", developerOnly: true },
@@ -143,22 +143,22 @@ export function EditarUsuarioForm({ usuario, onSuccess }: Props) {
             {avatarPreview ? (
               <img
                 src={avatarPreview}
-                alt="Preview"
+                alt="Pré-visualização da foto de perfil"
                 className="w-full h-full object-cover"
               />
             ) : (
-              <span className="text-slate-400 text-xl font-medium">
+              <span className="text-slate-500 text-xl font-medium">
                 {form.full_name?.[0]?.toUpperCase() || "?"}
               </span>
             )}
           </div>
           <div className="flex items-center gap-2">
-            <label className="cursor-pointer">
+            <label className="cursor-pointer rounded-md has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-cyan-500">
               <input
                 type="file"
                 accept="image/*"
                 onChange={handleAvatar}
-                className="hidden"
+                className="sr-only"
               />
               <span className="inline-flex items-center gap-2 px-3 h-9 rounded-md text-sm font-medium border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors">
                 <Upload className="w-4 h-4" />
@@ -168,11 +168,12 @@ export function EditarUsuarioForm({ usuario, onSuccess }: Props) {
             {avatarPreview && (
               <button
                 type="button"
+                aria-label="Remover foto"
                 onClick={() => {
                   setAvatar(null);
                   setAvatarPreview(null);
                 }}
-                className="h-9 w-9 flex items-center justify-center rounded-md border border-slate-200 text-slate-400 hover:bg-slate-50 hover:text-slate-600 transition-colors"
+                className="h-9 w-9 flex items-center justify-center rounded-md border border-slate-200 text-slate-500 hover:bg-slate-50 hover:text-slate-600 transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -185,8 +186,9 @@ export function EditarUsuarioForm({ usuario, onSuccess }: Props) {
         <SectionTitle>Dados do usuário</SectionTitle>
 
         <div className="space-y-1.5">
-          <label className={labelClass}>Nome completo *</label>
+          <label htmlFor="editar-usuario-nome-completo" className={labelClass}>Nome completo *</label>
           <Input
+            id="editar-usuario-nome-completo"
             value={form.full_name}
             onChange={(e) => set("full_name", e.target.value)}
             placeholder="Nome do usuário"
@@ -196,8 +198,9 @@ export function EditarUsuarioForm({ usuario, onSuccess }: Props) {
         </div>
 
         <div className="space-y-1.5">
-          <label className={labelClass}>Novo e-mail</label>
+          <label htmlFor="editar-usuario-novo-e-mail" className={labelClass}>Novo e-mail</label>
           <Input
+            id="editar-usuario-novo-e-mail"
             value={form.email}
             onChange={(e) => set("email", e.target.value)}
             type="email"
@@ -208,8 +211,9 @@ export function EditarUsuarioForm({ usuario, onSuccess }: Props) {
         </div>
 
         <div className="space-y-1.5">
-          <label className={labelClass}>Nova senha</label>
+          <label htmlFor="editar-usuario-nova-senha" className={labelClass}>Nova senha</label>
           <Input
+            id="editar-usuario-nova-senha"
             value={form.password}
             onChange={(e) => set("password", e.target.value)}
             type="password"
@@ -224,13 +228,13 @@ export function EditarUsuarioForm({ usuario, onSuccess }: Props) {
         <div className="space-y-4">
           <SectionTitle>Organização</SectionTitle>
           <div className="space-y-1.5">
-            <label className={labelClass}>Organização *</label>
+            <label htmlFor="editar-usuario-organizacao" className={labelClass}>Organização *</label>
             <Select
               value={form.organization_id}
               onValueChange={(value) => set("organization_id", value)}
               disabled={isBusy}
             >
-              <SelectTrigger className="w-full bg-white border-slate-200 text-slate-800 focus:ring-cyan-500 h-10">
+              <SelectTrigger id="editar-usuario-organizacao" className="w-full bg-white border-slate-200 text-slate-800 focus:ring-cyan-500 h-10">
                 <SelectValue placeholder={isLoadingOrganizacoes ? "Carregando..." : "Selecione"} />
               </SelectTrigger>
               <SelectContent>
@@ -259,7 +263,7 @@ export function EditarUsuarioForm({ usuario, onSuccess }: Props) {
               disabled={isBusy}
               className={`h-10 rounded-lg text-sm font-medium border transition-all ${
                 form.role === r.value
-                  ? "bg-cyan-600 border-cyan-500 text-white"
+                  ? "bg-cyan-700 border-cyan-500 text-white"
                   : "bg-white border-slate-200 text-slate-600 hover:border-slate-300 hover:text-slate-800"
               }`}
             >
@@ -269,7 +273,7 @@ export function EditarUsuarioForm({ usuario, onSuccess }: Props) {
         </div>
       </div>
 
-      <p className="text-xs text-slate-400">
+      <p className="text-xs text-slate-500">
         {isBusy
           ? isUploading
             ? "Enviando foto..."
@@ -282,7 +286,7 @@ export function EditarUsuarioForm({ usuario, onSuccess }: Props) {
       <Button
         type="submit"
         disabled={isBusy || !isDirty}
-        className="w-full h-11 bg-cyan-600 hover:bg-cyan-500 text-white font-medium"
+        className="w-full h-11 bg-cyan-700 hover:bg-cyan-800 text-white font-medium"
       >
         {isUploading ? (
           <>

@@ -16,7 +16,7 @@ export default function LoginPage() {
         <div className="text-center">
           <img
             src="./fotografandoolhares.png"
-            alt="Logo"
+            alt="Fotografando Olhares"
             className="mx-auto max-w-xs"
           />
         </div>
@@ -27,7 +27,7 @@ export default function LoginPage() {
         </div>
 
         {/* Footer */}
-        <p className="text-center text-slate-400 text-xs mt-6">
+        <p className="text-center text-slate-500 text-xs mt-6">
           ©2026 · Gabriel Neves
         </p>
       </div>

@@ -58,7 +58,7 @@ export function DocumentosLista() {
   return (
     <div className="space-y-4">
       {!isLoading && data ? (
-        <p className="text-xs text-slate-400 transition-opacity">
+        <p className="text-xs text-slate-500 transition-opacity">
           {data.length === 0
             ? "Nenhum documento emitido"
             : `${data.length} documento${data.length === 1 ? "" : "s"} emitido${data.length === 1 ? "" : "s"}`}
@@ -110,7 +110,7 @@ export function DocumentosLista() {
                       <p className="truncate text-sm font-semibold text-slate-800">
                         {documento.title}
                       </p>
-                      <p className="mt-1 text-xs text-slate-400">
+                      <p className="mt-1 text-xs text-slate-500">
                         {documentoTipoLabel[documento.document_type]}
                       </p>
                     </div>

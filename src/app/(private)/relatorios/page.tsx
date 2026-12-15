@@ -24,26 +24,26 @@ export default function RelatoriosPage() {
       />
 
       <section className="space-y-4">
-        <h2 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Visão geral</h2>
+        <h2 className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Visão geral</h2>
         <RelatorioMetricas />
       </section>
 
       <ModuleGate moduleId="oftalmo" fallback="hidden">
         <section className="space-y-4">
-          <h2 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Esteira clínica</h2>
+          <h2 className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Esteira clínica</h2>
           <RelatorioEsteiraClinica />
         </section>
       </ModuleGate>
 
       <ModuleGate moduleId="oftalmo" fallback="hidden">
         <section className="space-y-4">
-          <h2 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Distribuição de resultados</h2>
+          <h2 className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Distribuição de resultados</h2>
           <RelatorioResultados />
         </section>
       </ModuleGate>
 
       <section className="space-y-4">
-        <h2 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Atendimentos</h2>
+        <h2 className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Atendimentos</h2>
         <div className="grid grid-cols-1 xl:grid-cols-5 gap-6">
           <div className="xl:col-span-3">
             <RelatorioExtensionistas />
@@ -55,7 +55,7 @@ export default function RelatoriosPage() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Evolução temporal</h2>
+        <h2 className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Evolução temporal</h2>
         <RelatorioPorMes />
       </section>
     </div>

@@ -134,7 +134,7 @@ export function PacientesTabela() {
       />
 
       {!isLoading && data && (
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-slate-500">
           {data.count === 0
             ? "Nenhum paciente encontrado"
             : `${data.count} paciente${data.count !== 1 ? "s" : ""} encontrado${data.count !== 1 ? "s" : ""}`}
@@ -168,7 +168,7 @@ export function PacientesTabela() {
                 <TableSkeletonRows rows={PAGE_SIZE} columns={tableColumns} />
               ) : data?.data.length === 0 ? (
                 <TableRow className="border-slate-200">
-                  <TableCell colSpan={tableColumns} className="text-center py-12 text-slate-400">
+                  <TableCell colSpan={tableColumns} className="text-center py-12 text-slate-500">
                     Nenhum paciente encontrado
                   </TableCell>
                 </TableRow>
@@ -233,8 +233,9 @@ export function PacientesTabela() {
                                 e.stopPropagation();
                                 router.push(`/pacientes/${paciente.id}/laudo`);
                               }}
-                              className="h-8 w-8 p-0 text-slate-400 hover:text-cyan-600 hover:bg-cyan-50"
+                              className="h-8 w-8 p-0 text-slate-500 hover:text-cyan-800 hover:bg-cyan-50"
                               title="Adicionar laudo"
+                              aria-label="Adicionar laudo"
                             >
                               <FileText className="w-4 h-4" />
                             </Button>
@@ -246,8 +247,9 @@ export function PacientesTabela() {
                               e.stopPropagation();
                               router.push(`/pacientes/${paciente.id}`);
                             }}
-                            className="h-8 w-8 p-0 text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+                            className="h-8 w-8 p-0 text-slate-500 hover:text-slate-700 hover:bg-slate-100"
                             title="Ver detalhes"
+                            aria-label="Ver detalhes"
                           >
                             <ArrowRight className="w-4 h-4" />
                           </Button>

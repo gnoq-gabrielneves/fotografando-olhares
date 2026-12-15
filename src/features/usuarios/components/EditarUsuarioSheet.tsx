@@ -27,7 +27,8 @@ export function EditarUsuarioSheet({ usuario }: Props) {
         <Button
           variant="ghost"
           size="sm"
-          className="h-8 w-8 p-0 text-slate-400 hover:text-cyan-600 hover:bg-cyan-50"
+          aria-label={`Editar ${usuario.full_name ?? "usuário"}`}
+          className="h-8 w-8 p-0 text-slate-500 hover:text-cyan-800 hover:bg-cyan-50"
         >
           <Pencil className="w-4 h-4" />
         </Button>
@@ -37,11 +38,11 @@ export function EditarUsuarioSheet({ usuario }: Props) {
         <div className="px-6 py-5 border-b border-slate-100">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-lg bg-cyan-50 border border-cyan-100 flex items-center justify-center shrink-0">
-              <UserCog className="w-4 h-4 text-cyan-600" />
+              <UserCog className="w-4 h-4 text-cyan-700" />
             </div>
             <div>
               <h2 className="text-sm font-semibold text-slate-800">Editar usuário</h2>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-500 mt-0.5">
                 {formatDisplayTextOrDash(usuario.full_name)}
               </p>
             </div>

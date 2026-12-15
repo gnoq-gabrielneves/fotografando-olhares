@@ -79,7 +79,7 @@ export function OlhoAvaliacaoCard({
         Edema macular presente
       </label>
 
-      {erro ? <p className="text-xs text-red-500">{erro}</p> : null}
+      {erro ? <p className="text-xs text-red-600">{erro}</p> : null}
     </fieldset>
   );
 }

@@ -20,12 +20,12 @@ export function UltimosPacientes() {
     <div className="bg-white border border-slate-200 rounded-xl shadow-sm flex flex-col h-full">
       <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
         <div className="flex items-center gap-2">
-          <Clock className="w-4 h-4 text-slate-400" />
+          <Clock className="w-4 h-4 text-slate-500" />
           <h2 className="text-sm font-medium text-slate-700">Últimos cadastrados</h2>
         </div>
         <button
           onClick={() => router.push("/pacientes")}
-          className="text-xs text-cyan-600 hover:text-cyan-500 flex items-center gap-1 transition-colors font-medium"
+          className="text-xs text-cyan-700 hover:text-cyan-800 flex items-center gap-1 transition-colors font-medium"
         >
           Ver todos
           <ArrowRight className="w-3 h-3" />
@@ -40,7 +40,7 @@ export function UltimosPacientes() {
             ))}
           </div>
         ) : !data?.length ? (
-          <div className="flex items-center justify-center py-12 text-slate-400 text-sm">
+          <div className="flex items-center justify-center py-12 text-slate-500 text-sm">
             Nenhum paciente cadastrado
           </div>
         ) : (
@@ -62,7 +62,7 @@ export function UltimosPacientes() {
                     <p className="text-sm font-medium text-slate-800 truncate">
                       {formatDisplayTextOrDash(paciente.nome_completo)}
                     </p>
-                    <p className="text-xs text-slate-400 truncate">
+                    <p className="text-xs text-slate-500 truncate">
                       {formatDisplayTextOrDash(local)}
                     </p>
                   </div>

@@ -120,7 +120,7 @@ export function OrganizationDialog(props: OrganizationDialogProps) {
             Editar
           </Button>
         ) : (
-          <Button className="bg-cyan-600 text-white hover:bg-cyan-500">
+          <Button className="bg-cyan-700 text-white hover:bg-cyan-800">
             <Plus className="h-4 w-4" />
             Nova organização
           </Button>
@@ -144,10 +144,11 @@ export function OrganizationDialog(props: OrganizationDialogProps) {
 
           <div className="space-y-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-slate-500">
+              <label htmlFor="organizacao-nome-da-organizacao" className="text-xs font-medium text-slate-500">
                 Nome da organização
               </label>
               <Input
+                id="organizacao-nome-da-organizacao"
                 value={form.name}
                 onChange={(event) => setName(event.target.value)}
                 placeholder="Ex: Clínica São Lucas"
@@ -157,24 +158,25 @@ export function OrganizationDialog(props: OrganizationDialogProps) {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-slate-500">
+              <label htmlFor="organizacao-identificador" className="text-xs font-medium text-slate-500">
                 Identificador
               </label>
               <Input
+                id="organizacao-identificador"
                 value={form.slug}
                 onChange={(event) => setSlug(event.target.value)}
                 placeholder="clinica-sao-lucas"
                 required
                 disabled={isPending}
               />
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-500">
                 Usado internamente para identificar a organização.
               </p>
             </div>
 
             {isEditing ? (
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-slate-500">
+                <label htmlFor="organizacao-status" className="text-xs font-medium text-slate-500">
                   Status
                 </label>
                 <Select
@@ -184,7 +186,7 @@ export function OrganizationDialog(props: OrganizationDialogProps) {
                   }
                   disabled={isPending}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger id="organizacao-status">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent position="popper">
@@ -214,7 +216,7 @@ export function OrganizationDialog(props: OrganizationDialogProps) {
             <Button
               type="submit"
               disabled={isPending}
-              className="bg-cyan-600 text-white hover:bg-cyan-500"
+              className="bg-cyan-700 text-white hover:bg-cyan-800"
             >
               {isPending ? (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />

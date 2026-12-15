@@ -29,7 +29,7 @@ type UpdatePasswordSchema = z.infer<typeof updatePasswordSchema>;
 type RecoveryState = "checking" | "ready" | "invalid";
 
 const inputClass =
-  "pl-10 bg-white border-slate-200 text-slate-900 placeholder:text-slate-400 focus-visible:ring-cyan-500 focus-visible:border-cyan-500 h-11";
+  "pl-10 bg-white border-slate-200 text-slate-900 placeholder:text-slate-500 focus-visible:ring-cyan-500 focus-visible:border-cyan-500 h-11";
 
 /**
  * O link do e-mail de recuperação abre esta página com um código na URL. O
@@ -69,7 +69,7 @@ function BackToLogin() {
   return (
     <a
       href="/login"
-      className="flex items-center justify-center gap-1 text-xs text-slate-400 hover:text-slate-600 transition-colors"
+      className="flex items-center justify-center gap-1 text-xs text-slate-500 hover:text-slate-600 transition-colors"
     >
       <ArrowLeft className="w-3 h-3" />
       Voltar para o login
@@ -107,7 +107,7 @@ export function UpdatePasswordForm() {
 
   if (recovery === "checking") {
     return (
-      <div className="flex items-center justify-center py-6 text-sm text-slate-400">
+      <div className="flex items-center justify-center py-6 text-sm text-slate-500">
         <Loader2 className="mr-2 h-4 w-4 animate-spin" />
         Validando link...
       </div>
@@ -124,7 +124,7 @@ export function UpdatePasswordForm() {
         </p>
         <a
           href="/esqueci-senha"
-          className="inline-block text-sm font-medium text-cyan-600 hover:text-cyan-500"
+          className="inline-block text-sm font-medium text-cyan-700 hover:text-cyan-800"
         >
           Pedir novo link
         </a>
@@ -141,10 +141,11 @@ export function UpdatePasswordForm() {
       </div>
 
       <div className="space-y-2">
-        <label className="text-slate-600 text-sm font-medium">Nova senha</label>
+        <label htmlFor="nova-senha-nova-senha" className="text-slate-600 text-sm font-medium">Nova senha</label>
         <div className="relative">
-          <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+          <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
           <Input
+            id="nova-senha-nova-senha"
             {...register("password")}
             type="password"
             autoComplete="new-password"
@@ -154,15 +155,16 @@ export function UpdatePasswordForm() {
           />
         </div>
         {errors.password && (
-          <p className="text-red-500 text-xs">{errors.password.message}</p>
+          <p className="text-red-600 text-xs">{errors.password.message}</p>
         )}
       </div>
 
       <div className="space-y-2">
-        <label className="text-slate-600 text-sm font-medium">Confirmar nova senha</label>
+        <label htmlFor="nova-senha-confirmar-nova-senha" className="text-slate-600 text-sm font-medium">Confirmar nova senha</label>
         <div className="relative">
-          <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+          <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
           <Input
+            id="nova-senha-confirmar-nova-senha"
             {...register("confirm")}
             type="password"
             autoComplete="new-password"
@@ -172,7 +174,7 @@ export function UpdatePasswordForm() {
           />
         </div>
         {errors.confirm && (
-          <p className="text-red-500 text-xs">{errors.confirm.message}</p>
+          <p className="text-red-600 text-xs">{errors.confirm.message}</p>
         )}
       </div>
 
@@ -185,7 +187,7 @@ export function UpdatePasswordForm() {
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="w-full h-11 bg-cyan-600 hover:bg-cyan-500 text-white font-medium transition-colors"
+        className="w-full h-11 bg-cyan-700 hover:bg-cyan-800 text-white font-medium transition-colors"
       >
         {isSubmitting ? (
           <>

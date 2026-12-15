@@ -49,7 +49,7 @@ export function RelatorioEsteiraClinica() {
               <>
                 {data?.[card.key] ?? "-"}
                 {data?.[card.key] !== null && card.suffix ? (
-                  <span className="ml-1 text-sm font-medium text-slate-400">
+                  <span className="ml-1 text-sm font-medium text-slate-500">
                     {card.suffix}
                   </span>
                 ) : null}
@@ -86,7 +86,7 @@ export function RelatorioEsteiraClinica() {
                     <span className="text-sm font-semibold text-slate-800">
                       {item.total}
                     </span>
-                    <span className="w-9 text-right text-xs text-slate-400">
+                    <span className="w-9 text-right text-xs text-slate-500">
                       {item.percentual}%
                     </span>
                   </div>

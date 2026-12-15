@@ -111,7 +111,7 @@ export function DocumentoPreviewDialog({
 
             <dl className="mt-8 grid gap-3 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm sm:grid-cols-2">
               <div>
-                <dt className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                <dt className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                   Paciente
                 </dt>
                 <dd className="mt-1 font-medium text-slate-700">
@@ -119,7 +119,7 @@ export function DocumentoPreviewDialog({
                 </dd>
               </div>
               <div>
-                <dt className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                <dt className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                   Nascimento
                 </dt>
                 <dd className="mt-1 font-medium text-slate-700">
@@ -127,7 +127,7 @@ export function DocumentoPreviewDialog({
                 </dd>
               </div>
               <div>
-                <dt className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                <dt className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                   Sexo
                 </dt>
                 <dd className="mt-1 font-medium text-slate-700">
@@ -135,7 +135,7 @@ export function DocumentoPreviewDialog({
                 </dd>
               </div>
               <div>
-                <dt className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                <dt className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                   Nome da mãe
                 </dt>
                 <dd className="mt-1 font-medium text-slate-700">
@@ -143,7 +143,7 @@ export function DocumentoPreviewDialog({
                 </dd>
               </div>
               <div>
-                <dt className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                <dt className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                   Telefone
                 </dt>
                 <dd className="mt-1 font-medium text-slate-700">
@@ -151,7 +151,7 @@ export function DocumentoPreviewDialog({
                 </dd>
               </div>
               <div>
-                <dt className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                <dt className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                   Endereço
                 </dt>
                 <dd className="mt-1 font-medium text-slate-700">
@@ -164,7 +164,7 @@ export function DocumentoPreviewDialog({
             documento.material_to_examine ? (
               <dl className="mt-4 grid gap-3 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm sm:grid-cols-2">
                 <div>
-                  <dt className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  <dt className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                     Justificativa clínica
                   </dt>
                   <dd className="mt-1 font-medium text-slate-700">
@@ -172,7 +172,7 @@ export function DocumentoPreviewDialog({
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  <dt className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                     Material a examinar
                   </dt>
                   <dd className="mt-1 font-medium text-slate-700">
@@ -183,11 +183,11 @@ export function DocumentoPreviewDialog({
             ) : null}
 
             <section className="mt-8">
-              <p className="mb-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <p className="mb-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                 Conteúdo
               </p>
               <div
-                className="text-sm leading-7 text-slate-700 [&_.empty]:text-slate-400 [&_code]:rounded [&_code]:bg-slate-100 [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-xs [&_h2]:mt-5 [&_h2]:mb-2 [&_h2]:text-base [&_h2]:font-semibold [&_h2]:text-slate-900 [&_h3]:mt-4 [&_h3]:mb-2 [&_h3]:text-sm [&_h3]:font-semibold [&_h3]:text-slate-900 [&_li]:my-1 [&_ol]:mb-4 [&_ol]:ml-5 [&_ol]:list-decimal [&_p]:mb-3 [&_strong]:font-semibold [&_strong]:text-slate-900 [&_ul]:mb-4 [&_ul]:ml-5 [&_ul]:list-disc"
+                className="text-sm leading-7 text-slate-700 [&_.empty]:text-slate-500 [&_code]:rounded [&_code]:bg-slate-100 [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-xs [&_h2]:mt-5 [&_h2]:mb-2 [&_h2]:text-base [&_h2]:font-semibold [&_h2]:text-slate-900 [&_h3]:mt-4 [&_h3]:mb-2 [&_h3]:text-sm [&_h3]:font-semibold [&_h3]:text-slate-900 [&_li]:my-1 [&_ol]:mb-4 [&_ol]:ml-5 [&_ol]:list-decimal [&_p]:mb-3 [&_strong]:font-semibold [&_strong]:text-slate-900 [&_ul]:mb-4 [&_ul]:ml-5 [&_ul]:list-disc"
                 dangerouslySetInnerHTML={{ __html: contentHtml }}
               />
             </section>
@@ -198,7 +198,7 @@ export function DocumentoPreviewDialog({
               </strong>
               {formatDisplayTextOrDash(documento.physician_crm)}
             </div>
-            <p className="mt-8 border-t border-slate-200 pt-3 text-[11px] leading-5 text-slate-400">
+            <p className="mt-8 border-t border-slate-200 pt-3 text-[11px] leading-5 text-slate-500">
               Documento emitido pelo sistema Fotografando Olhares. Antes de uso
               externo, valide identificação profissional, assinatura e requisitos
               regulatórios aplicáveis.

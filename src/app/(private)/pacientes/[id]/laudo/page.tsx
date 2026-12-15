@@ -29,7 +29,7 @@ export default function NovoLaudoPage() {
       <div className="space-y-4">
         <button
           onClick={() => router.push(voltarPara)}
-          className="flex items-center gap-1.5 text-slate-400 hover:text-slate-600 text-sm transition-colors"
+          className="flex items-center gap-1.5 text-slate-500 hover:text-slate-600 text-sm transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           {veioDaFila ? "Voltar para a fila" : "Voltar para o paciente"}
@@ -56,7 +56,7 @@ export default function NovoLaudoPage() {
         </div>
       ) : (
         <div className="rounded-xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-          <div className="mx-auto flex size-12 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-400">
+          <div className="mx-auto flex size-12 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-500">
             <LockKeyhole className="size-5" />
           </div>
           <h2 className="mt-4 text-base font-semibold text-slate-800">

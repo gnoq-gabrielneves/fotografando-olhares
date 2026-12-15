@@ -90,7 +90,7 @@ export function FilaLaudosTabela({
                 >
                   <TableCell className="font-medium text-slate-800">
                     {formatDisplayTextOrDash(paciente.nome_completo)}
-                    <span className="block text-xs font-normal text-slate-400">
+                    <span className="block text-xs font-normal text-slate-500">
                       Esperando há {prazo.diasEsperando} dia
                       {prazo.diasEsperando === 1 ? "" : "s"}
                     </span>
@@ -133,6 +133,7 @@ export function FilaLaudosTabela({
                           onClick={() => onLiberar(paciente.id)}
                           className="h-8 px-2 text-slate-500 hover:bg-slate-100"
                           title="Liberar reserva"
+                          aria-label="Liberar reserva"
                         >
                           <Unlock className="size-4" />
                         </Button>
@@ -143,7 +144,7 @@ export function FilaLaudosTabela({
                           size="sm"
                           disabled={isPending}
                           onClick={() => onLaudar(paciente.id)}
-                          className="h-8 bg-cyan-600 text-white hover:bg-cyan-500"
+                          className="h-8 bg-cyan-700 text-white hover:bg-cyan-800"
                         >
                           {isPending ? (
                             <Loader2 className="size-4 animate-spin" />

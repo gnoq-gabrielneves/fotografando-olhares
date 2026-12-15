@@ -130,7 +130,7 @@ export function NovoDocumentoDialog() {
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
-        <Button className="bg-cyan-600 text-white hover:bg-cyan-500">
+        <Button className="bg-cyan-700 text-white hover:bg-cyan-800">
           <Plus className="h-4 w-4" />
           Novo documento
         </Button>
@@ -159,7 +159,7 @@ export function NovoDocumentoDialog() {
           <div className="grid min-h-0 flex-1 overflow-hidden lg:grid-cols-[300px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)_minmax(320px,0.85fr)]">
             <aside className="space-y-4 overflow-y-auto border-b border-slate-200 bg-slate-50/70 p-5 lg:border-r lg:border-b-0">
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-slate-500">
+                <label htmlFor="documento-tipo" className="text-xs font-medium text-slate-500">
                   Tipo
                 </label>
                 <Select
@@ -167,7 +167,7 @@ export function NovoDocumentoDialog() {
                   onValueChange={handleTypeChange}
                   disabled={isPending}
                 >
-                  <SelectTrigger className="h-10 w-full bg-white">
+                  <SelectTrigger id="documento-tipo" className="h-10 w-full bg-white">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent position="popper">
@@ -182,7 +182,7 @@ export function NovoDocumentoDialog() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-slate-500">
+                <label htmlFor="documento-paciente" className="text-xs font-medium text-slate-500">
                   Paciente
                 </label>
                 <Select
@@ -190,7 +190,7 @@ export function NovoDocumentoDialog() {
                   onValueChange={setPacienteId}
                   disabled={isPending || isLoadingPacientes}
                 >
-                  <SelectTrigger className="h-10 w-full bg-white">
+                  <SelectTrigger id="documento-paciente" className="h-10 w-full bg-white">
                     <SelectValue
                       placeholder={
                         isLoadingPacientes ? "Carregando..." : "Selecione"
@@ -209,10 +209,11 @@ export function NovoDocumentoDialog() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-slate-500">
+                <label htmlFor="documento-titulo" className="text-xs font-medium text-slate-500">
                   Título
                 </label>
                 <Input
+                  id="documento-titulo"
                   value={title}
                   onChange={(event) => setTitle(event.target.value)}
                   placeholder={selectedTemplate.title}
@@ -223,25 +224,27 @@ export function NovoDocumentoDialog() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-slate-500">
+                <label htmlFor="documento-justificativa-clinica" className="text-xs font-medium text-slate-500">
                   Justificativa clínica
                 </label>
                 <textarea
+                  id="documento-justificativa-clinica"
                   value={clinicalJustification}
                   onChange={(event) =>
                     setClinicalJustification(event.target.value)
                   }
                   disabled={isPending}
                   placeholder="Motivo clínico da solicitação..."
-                  className="min-h-20 w-full resize-none rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 outline-none transition-[color,box-shadow] placeholder:text-slate-400 focus-visible:border-cyan-500 focus-visible:ring-3 focus-visible:ring-cyan-500/20 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="min-h-20 w-full resize-none rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 outline-none transition-[color,box-shadow] placeholder:text-slate-500 focus-visible:border-cyan-500 focus-visible:ring-3 focus-visible:ring-cyan-500/20 disabled:cursor-not-allowed disabled:opacity-50"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-slate-500">
+                <label htmlFor="documento-material-a-examinar" className="text-xs font-medium text-slate-500">
                   Material a examinar
                 </label>
                 <Input
+                  id="documento-material-a-examinar"
                   value={materialToExamine}
                   onChange={(event) => setMaterialToExamine(event.target.value)}
                   placeholder="Ex: Sangue, urina, imagem, retinografia..."
@@ -291,20 +294,21 @@ export function NovoDocumentoDialog() {
 
             <section className="flex min-h-0 min-w-0 flex-col p-5">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                <label className="text-xs font-medium text-slate-500">
+                <label htmlFor="documento-conteudo-em-markdown" className="text-xs font-medium text-slate-500">
                   Conteúdo em Markdown
                 </label>
-                <span className="text-xs text-slate-400">
+                <span className="text-xs text-slate-500">
                   {contentLength} caracteres · {contentLines} linhas
                 </span>
               </div>
               <textarea
+                id="documento-conteudo-em-markdown"
                 value={content}
                 onChange={(event) => setContent(event.target.value)}
                 placeholder="Use Markdown: ## Título, - item, **negrito**, *itálico*..."
                 required
                 disabled={isPending}
-                className="min-h-0 flex-1 resize-none rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm leading-7 text-slate-800 shadow-xs outline-none transition-[color,box-shadow] placeholder:text-slate-400 focus-visible:border-cyan-500 focus-visible:ring-3 focus-visible:ring-cyan-500/20 disabled:cursor-not-allowed disabled:opacity-50"
+                className="min-h-0 flex-1 resize-none rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm leading-7 text-slate-800 shadow-xs outline-none transition-[color,box-shadow] placeholder:text-slate-500 focus-visible:border-cyan-500 focus-visible:ring-3 focus-visible:ring-cyan-500/20 disabled:cursor-not-allowed disabled:opacity-50"
               />
               <div className="mt-3 grid shrink-0 grid-cols-2 gap-2 2xl:grid-cols-4">
                 {quickSections.map((section) => (
@@ -324,7 +328,7 @@ export function NovoDocumentoDialog() {
                   </Button>
                 ))}
               </div>
-              <p className="mt-2 shrink-0 text-xs text-slate-400">
+              <p className="mt-2 shrink-0 text-xs text-slate-500">
                 Markdown aceito: `## título` ou `##título`, `- item`, `1. item`,
                 `**negrito**`, `*itálico*` e `código`.
               </p>
@@ -348,7 +352,7 @@ export function NovoDocumentoDialog() {
                 </h2>
                 <div className="mt-5 grid grid-cols-2 gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3">
                   <div>
-                    <span className="block text-[10px] font-bold tracking-[0.06em] text-slate-400 uppercase">
+                    <span className="block text-[10px] font-bold tracking-[0.06em] text-slate-500 uppercase">
                       Paciente
                     </span>
                     <span className="mt-1 block text-xs font-semibold text-slate-700">
@@ -356,7 +360,7 @@ export function NovoDocumentoDialog() {
                     </span>
                   </div>
                   <div>
-                    <span className="block text-[10px] font-bold tracking-[0.06em] text-slate-400 uppercase">
+                    <span className="block text-[10px] font-bold tracking-[0.06em] text-slate-500 uppercase">
                       Tipo
                     </span>
                     <span className="mt-1 block text-xs font-semibold text-slate-700">
@@ -365,7 +369,7 @@ export function NovoDocumentoDialog() {
                   </div>
                 </div>
                 <div
-                  className="mt-5 text-sm leading-6 text-slate-700 [&_.empty]:text-slate-400 [&_code]:rounded [&_code]:bg-slate-100 [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-xs [&_h2]:mt-4 [&_h2]:mb-2 [&_h2]:text-base [&_h2]:font-semibold [&_h2]:text-slate-900 [&_h3]:mt-4 [&_h3]:mb-2 [&_h3]:text-sm [&_h3]:font-semibold [&_h3]:text-slate-900 [&_li]:my-1 [&_ol]:mb-3 [&_ol]:ml-5 [&_ol]:list-decimal [&_p]:mb-2 [&_strong]:font-semibold [&_strong]:text-slate-900 [&_ul]:mb-3 [&_ul]:ml-5 [&_ul]:list-disc"
+                  className="mt-5 text-sm leading-6 text-slate-700 [&_.empty]:text-slate-500 [&_code]:rounded [&_code]:bg-slate-100 [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-xs [&_h2]:mt-4 [&_h2]:mb-2 [&_h2]:text-base [&_h2]:font-semibold [&_h2]:text-slate-900 [&_h3]:mt-4 [&_h3]:mb-2 [&_h3]:text-sm [&_h3]:font-semibold [&_h3]:text-slate-900 [&_li]:my-1 [&_ol]:mb-3 [&_ol]:ml-5 [&_ol]:list-decimal [&_p]:mb-2 [&_strong]:font-semibold [&_strong]:text-slate-900 [&_ul]:mb-3 [&_ul]:ml-5 [&_ul]:list-disc"
                   dangerouslySetInnerHTML={{ __html: previewContent }}
                 />
                 {clinicalJustification || materialToExamine ? (
@@ -399,7 +403,7 @@ export function NovoDocumentoDialog() {
             <Button
               type="submit"
               disabled={isPending}
-              className="bg-cyan-600 text-white hover:bg-cyan-500"
+              className="bg-cyan-700 text-white hover:bg-cyan-800"
             >
               {isPending ? (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />

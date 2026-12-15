@@ -52,7 +52,7 @@ export function FilaLaudos() {
           <Button
             onClick={() => reservar.mutate(undefined)}
             disabled={reservar.isPending || data?.total === 0}
-            className="gap-2 bg-cyan-600 text-white hover:bg-cyan-500"
+            className="gap-2 bg-cyan-700 text-white hover:bg-cyan-800"
           >
             {isReservandoProximo ? (
               <Loader2 className="size-4 animate-spin" />

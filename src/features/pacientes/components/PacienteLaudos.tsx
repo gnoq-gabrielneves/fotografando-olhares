@@ -133,7 +133,7 @@ export function PacienteLaudos({ paciente }: Props) {
               Histórico de laudos
             </h2>
           </div>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-slate-500">
             {laudos.length === 0
               ? "Nenhum laudo registrado para este paciente."
               : `${laudos.length} laudo${laudos.length === 1 ? "" : "s"} registrado${laudos.length === 1 ? "" : "s"}.`}
@@ -142,7 +142,7 @@ export function PacienteLaudos({ paciente }: Props) {
         <Button
           onClick={() => router.push(`/pacientes/${pacienteId}/laudo`)}
           size="sm"
-          className="gap-2 bg-cyan-600 hover:bg-cyan-500 text-white"
+          className="gap-2 bg-cyan-700 hover:bg-cyan-800 text-white"
         >
           <Plus className="size-4" />
           Novo laudo
@@ -152,7 +152,7 @@ export function PacienteLaudos({ paciente }: Props) {
       {laudos.length === 0 ? (
         <div className="flex flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-slate-200 bg-slate-50 py-12">
           <div className="flex size-12 items-center justify-center rounded-lg border border-slate-200 bg-white">
-            <FileText className="size-5 text-slate-400" />
+            <FileText className="size-5 text-slate-500" />
           </div>
           <p className="text-sm text-slate-500">
             O histórico oftalmológico aparecerá aqui.
@@ -203,7 +203,7 @@ export function PacienteLaudos({ paciente }: Props) {
                       </span>
                       {laudo.retorno_em ? (
                         <span className="inline-flex items-center gap-1 text-slate-500">
-                          <CalendarClock className="size-3.5 text-slate-400" />
+                          <CalendarClock className="size-3.5 text-slate-500" />
                           até {formatarData(laudo.retorno_em)}
                         </span>
                       ) : null}
@@ -212,12 +212,12 @@ export function PacienteLaudos({ paciente }: Props) {
 
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
                     <span className="inline-flex items-center gap-1">
-                      <CalendarDays className="size-3.5 text-slate-400" />
+                      <CalendarDays className="size-3.5 text-slate-500" />
                       {formatarData(laudo.data_laudo)}
                     </span>
                     {laudo.profiles?.full_name ? (
                       <span className="inline-flex items-center gap-1">
-                        <UserRound className="size-3.5 text-slate-400" />
+                        <UserRound className="size-3.5 text-slate-500" />
                         {formatDisplayTextOrDash(laudo.profiles.full_name)}
                       </span>
                     ) : null}
@@ -231,7 +231,7 @@ export function PacienteLaudos({ paciente }: Props) {
                       {laudo.descricao}
                     </p>
                   ) : (
-                    <p className="text-sm text-slate-400">
+                    <p className="text-sm text-slate-500">
                       Sem descrição complementar.
                     </p>
                   )}
@@ -283,7 +283,7 @@ export function PacienteLaudos({ paciente }: Props) {
                         type="button"
                         onClick={() => setConfirmandoId(laudo.id)}
                         disabled={isPending}
-                        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs text-slate-400 transition-colors hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+                        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs text-slate-500 transition-colors hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
                         aria-label="Excluir laudo"
                         title="Excluir laudo"
                       >
