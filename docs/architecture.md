@@ -21,3 +21,18 @@ import type { ResultadoRD, UserRole } from "@/shared/types";
 Avoid adding new global code outside `app`, `features` or `shared`.
 
 When adding another specialty, prefer introducing a module-specific layer instead of expanding generic patient fields with specialty-only concepts. For example, cardiology or dermatology findings should not be added directly to the patient core unless they are universally useful across specialties.
+
+## Shared helpers
+
+Prefer these helpers over repeating the same code in each service:
+
+- `scopeToOrganization(query, organizationId)` (`shared/lib/organization/scope.ts`): filters a query by organization only when one is selected.
+- `requireUser(supabase)` (`shared/lib/supabase/auth.ts`): returns the logged user or throws "Não autenticado".
+- `requireRole(roles)` (`shared/lib/auth/require-role.ts`, server only): checks the caller's role at the start of a server action.
+- `createAdminClient()` (`shared/lib/supabase/admin.ts`, server only): service-role client. Only use it after `requireRole`.
+- `throwSupabaseError(error, { uniqueViolation })` (`shared/lib/supabase/errors.ts`): maps Postgres errors to friendly messages.
+- `logActivity` / `logActivityServer` (`shared/lib/activity`): both write through `insertActivityLog`. New actions go in `ACTIVITY_ACTIONS` and get a label in `features/atividade/lib/activity-actions.ts`.
+
+Server-only modules start with `import "server-only"`. Use `"use server"` only in files whose exports are server actions called from the client.
+
+Supabase/PostgREST returns at most 1000 rows per request. For totals, use `{ count: "exact", head: true }` instead of downloading rows and counting in JS.

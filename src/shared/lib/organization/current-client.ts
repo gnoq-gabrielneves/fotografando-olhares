@@ -24,6 +24,10 @@ export function setOrganizationOverrideId(organizationId?: string | null) {
   }
 }
 
+/**
+ * Organização usada para filtrar as consultas no navegador. Desenvolvedores
+ * podem trocar de organização pelo seletor (valor salvo no localStorage).
+ */
 export async function getCurrentOrganizationId() {
   const supabase = createClient();
   const {
@@ -34,7 +38,7 @@ export async function getCurrentOrganizationId() {
 
   const { data } = await supabase
     .from("profiles")
-    .select("*")
+    .select("role, organization_id")
     .eq("id", user.id)
     .maybeSingle();
 
@@ -44,5 +48,5 @@ export async function getCurrentOrganizationId() {
     return overrideId;
   }
 
-  return getOrganizationIdFromRecord(data);
+  return getOrganizationIdFromRecord(profile);
 }

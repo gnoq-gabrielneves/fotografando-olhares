@@ -1,3 +1,4 @@
+import { requireUser } from "@/shared/lib/supabase/auth";
 import { createClient } from "@/shared/lib/supabase/client";
 
 export async function atualizarPerfil(input: {
@@ -6,17 +7,14 @@ export async function atualizarPerfil(input: {
   password?: string;
   avatar_url?: string;
 }) {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) throw new Error("Não autenticado");
+  const supabase = createClient();
+  const user = await requireUser(supabase);
 
   if (input.email || input.password) {
-    const authUpdate: { email?: string; password?: string } = {};
-    if (input.email) authUpdate.email = input.email;
-    if (input.password) authUpdate.password = input.password;
-    const { error } = await supabase.auth.updateUser(authUpdate);
+    const { error } = await supabase.auth.updateUser({
+      email: input.email || undefined,
+      password: input.password || undefined,
+    });
     if (error) throw new Error(error.message);
   }
 

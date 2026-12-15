@@ -11,7 +11,7 @@ import {
   SidebarRail,
 } from "@/shared/components/ui/sidebar";
 import { useProfile } from "@/shared/hooks/use-profile";
-import { useOrganizationModules } from "@/features/treinamento/hooks/use-organization-modules";
+import { useEnabledClinicalModules } from "@/shared/hooks/use-enabled-clinical-module";
 import {
   Activity,
   BarChart2,
@@ -32,7 +32,7 @@ import { OrganizationSwitcher } from "./OrganizationSwitcher";
 export function AppSidebar() {
   const { profile } = useProfile();
   const { data: organizationModules, isLoading: isLoadingModules } =
-    useOrganizationModules();
+    useEnabledClinicalModules();
   const canManage = profile?.role === "admin" || profile?.role === "developer";
   const isDeveloper = profile?.role === "developer";
   const enabledModuleIds = new Set(

@@ -26,7 +26,7 @@ async function getProfile(userId: string): Promise<Profile> {
 
 export function useProfile() {
   const { data: user, isLoading: isLoadingUser } = useQuery({
-    queryKey: ["current-user"],
+    queryKey: queryKeys.currentUser,
     queryFn: getCurrentUser,
   });
 

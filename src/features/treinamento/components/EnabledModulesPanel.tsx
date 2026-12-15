@@ -2,10 +2,10 @@
 
 import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { activeClinicalModule } from "@/shared/lib/modules/clinical-modules";
-import { useOrganizationModules } from "../hooks/use-organization-modules";
+import { useEnabledClinicalModules } from "@/shared/hooks/use-enabled-clinical-module";
 
 export function EnabledModulesPanel() {
-  const { data, error, isError, isLoading } = useOrganizationModules();
+  const { data, error, isError, isLoading } = useEnabledClinicalModules();
 
   if (isLoading) {
     return (
