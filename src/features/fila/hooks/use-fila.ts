@@ -1,7 +1,12 @@
 "use client";
 
 import { queryKeys } from "@/shared/lib/query/keys";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import {
@@ -14,11 +19,12 @@ import {
 /** A fila muda quando outros laudadores trabalham: recarrega a cada minuto. */
 const FILA_REFETCH_MS = 60_000;
 
-export function useFilaLaudos() {
+export function useFilaLaudos(page: number) {
   return useQuery({
-    queryKey: queryKeys.fila.lista,
-    queryFn: getFilaLaudos,
+    queryKey: queryKeys.fila.lista(page),
+    queryFn: () => getFilaLaudos(page),
     refetchInterval: FILA_REFETCH_MS,
+    placeholderData: keepPreviousData,
   });
 }
 

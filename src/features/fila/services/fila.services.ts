@@ -7,8 +7,7 @@ import { createClient } from "@/shared/lib/supabase/client";
 import type { PacienteStatusOperacional } from "@/shared/types";
 import { limiteCadastroAtrasado } from "../lib/prazo-laudo";
 
-/** A fila mostra os mais antigos primeiro; acima disso o laudador usa "Próximo paciente". */
-export const FILA_LIMITE = 100;
+export const FILA_PAGE_SIZE = 15;
 
 export type PacienteNaFila = {
   id: string;
@@ -79,9 +78,10 @@ export async function getResumoFila() {
   return contarFila(await requireOrganizationId());
 }
 
-export async function getFilaLaudos(): Promise<FilaLaudos> {
+export async function getFilaLaudos(page = 1): Promise<FilaLaudos> {
   const organizationId = await requireOrganizationId();
   const supabase = createClient();
+  const from = (page - 1) * FILA_PAGE_SIZE;
 
   const [resumo, lista] = await Promise.all([
     contarFila(organizationId),
@@ -102,7 +102,7 @@ export async function getFilaLaudos(): Promise<FilaLaudos> {
       .eq("organization_id", organizationId)
       .in("status_operacional", AWAITING_LAUDO_STATUSES)
       .order("created_at", { ascending: true })
-      .limit(FILA_LIMITE),
+      .range(from, from + FILA_PAGE_SIZE - 1),
   ]);
 
   if (lista.error) throw new Error(lista.error.message);

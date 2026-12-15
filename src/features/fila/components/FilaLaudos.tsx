@@ -6,18 +6,25 @@ import { EmptyState, QueryErrorState } from "@/shared/components/states/EmptySta
 import { Button } from "@/shared/components/ui/button";
 import { useProfile } from "@/shared/hooks/use-profile";
 import { AlarmClock, CheckCircle2, Inbox, ListOrdered, Loader2, Play, Timer } from "lucide-react";
+import { PacientesPaginacao } from "@/features/pacientes/components/PacientesPaginacao";
 import Link from "next/link";
+import { useState } from "react";
 import {
   useFilaLaudos,
   useLiberarReserva,
   useReservarPaciente,
 } from "../hooks/use-fila";
-import { FILA_LIMITE } from "../services/fila.services";
+import { FILA_PAGE_SIZE } from "../services/fila.services";
 import { FilaLaudosTabela } from "./FilaLaudosTabela";
 
 export function FilaLaudos() {
   const { user, profile } = useProfile();
-  const { data, error, isError, isLoading } = useFilaLaudos();
+  const [requestedPage, setPage] = useState(1);
+  const { data, error, isError, isLoading } = useFilaLaudos(requestedPage);
+  // A fila encolhe enquanto outros laudam: não deixa a página passar do fim.
+  const totalPages = Math.max(1, Math.ceil((data?.total ?? 0) / FILA_PAGE_SIZE));
+  const page = Math.min(requestedPage, totalPages);
+  if (page !== requestedPage) setPage(page);
   const reservar = useReservarPaciente();
   const liberar = useLiberarReserva();
   const canManage = profile?.role === "admin" || profile?.role === "developer";
@@ -106,12 +113,12 @@ export function FilaLaudos() {
             onLaudar={(pacienteId) => reservar.mutate(pacienteId)}
             onLiberar={(pacienteId) => liberar.mutate(pacienteId)}
           />
-          {data.total > FILA_LIMITE ? (
-            <p className="text-xs text-slate-400">
-              Mostrando os {FILA_LIMITE} pacientes que esperam há mais tempo, de{" "}
-              {data.total}. Use &quot;Próximo paciente&quot; para seguir a ordem.
-            </p>
-          ) : null}
+          <PacientesPaginacao
+            page={page}
+            pageSize={FILA_PAGE_SIZE}
+            total={data.total}
+            onPageChange={setPage}
+          />
         </>
       )}
     </div>
