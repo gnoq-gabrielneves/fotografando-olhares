@@ -42,10 +42,10 @@ export function RelatorioPorMes() {
 
     if (hasOftalmo) {
       laudos?.forEach((l) => {
-        if (meses[l.mesRaw]) {
-          meses[l.mesRaw].laudos = l.total;
+        if (meses[l.mes]) {
+          meses[l.mes].laudos = l.total;
         } else {
-          meses[l.mesRaw] = { mes: l.mesLabel, laudos: l.total, cadastros: 0 };
+          meses[l.mes] = { mes: l.label, laudos: l.total, cadastros: 0 };
         }
       });
     }
