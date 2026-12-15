@@ -13,6 +13,9 @@ export const RD_POSITIVE_RESULTS = [
   "Retinopatia diabética proliferativa",
 ] as const satisfies readonly ResultadoRD[];
 
+/** Valor do filtro de pacientes que junta todos os resultados com RD. */
+export const RESULTADO_FILTRO_COM_RD = "com_rd";
+
 export const ACTIVE_PENDING_PATIENT_STATUSES = [
   "cadastrado",
   "imagem_capturada",

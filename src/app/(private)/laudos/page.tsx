@@ -18,7 +18,7 @@ export default function LaudosPage() {
           icon={FileText}
           title="Laudos"
           description="Gerencie os laudos oftalmológicos emitidos"
-          actions={<ExportarButton />}
+          actions={<ExportarButton tipos={["laudos"]} />}
         />
         <LaudosTabela />
       </div>

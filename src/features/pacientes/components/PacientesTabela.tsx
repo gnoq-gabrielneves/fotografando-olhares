@@ -14,6 +14,7 @@ import {
 import { queryKeys } from "@/shared/lib/query/keys";
 import { formatDisplayTextOrDash } from "@/shared/lib/format/text";
 import { useEnabledClinicalModule } from "@/shared/hooks/use-enabled-clinical-module";
+import { usePermissoes } from "@/shared/hooks/use-permissoes";
 import {
   getPacienteStatusBadge,
   getPacienteStatusLabel,
@@ -49,6 +50,7 @@ export function PacientesTabela() {
   const [, startTransition] = useTransition();
   const { isEnabled: hasOftalmo, isLoading: isLoadingModules } =
     useEnabledClinicalModule("oftalmo");
+  const { podeLaudar } = usePermissoes();
 
   const busca = searchParams.get("busca") ?? "";
   const resultadoRd = searchParams.get("resultado") ?? "todos";
@@ -225,7 +227,7 @@ export function PacientesTabela() {
                       ) : null}
                       <TableCell>
                         <div className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
-                          {hasOftalmo ? (
+                          {hasOftalmo && podeLaudar ? (
                             <Button
                               size="sm"
                               variant="ghost"
@@ -234,8 +236,8 @@ export function PacientesTabela() {
                                 router.push(`/pacientes/${paciente.id}/laudo`);
                               }}
                               className="h-8 w-8 p-0 text-slate-500 hover:text-cyan-800 hover:bg-cyan-50"
-                              title="Adicionar laudo"
-                              aria-label="Adicionar laudo"
+                              title="Novo laudo"
+                              aria-label="Novo laudo"
                             >
                               <FileText className="w-4 h-4" />
                             </Button>

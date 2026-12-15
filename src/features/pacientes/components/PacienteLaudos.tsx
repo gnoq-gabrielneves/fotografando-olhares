@@ -19,6 +19,7 @@ import type {
   PacienteDetalhado,
   ResultadoRD,
 } from "@/shared/types";
+import { usePermissoes } from "@/shared/hooks/use-permissoes";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   CalendarDays,
@@ -75,6 +76,7 @@ export function PacienteLaudos({ paciente }: Props) {
   const router = useRouter();
   const queryClient = useQueryClient();
   const [confirmandoId, setConfirmandoId] = useState<string | null>(null);
+  const { podeLaudar, podeExcluirLaudo } = usePermissoes();
   const { data: settings } = useClinicalSettings();
   const pacienteId = paciente.id;
   const laudos = ordenarPorDataDesc(paciente.laudos ?? []);
@@ -139,14 +141,16 @@ export function PacienteLaudos({ paciente }: Props) {
               : `${laudos.length} laudo${laudos.length === 1 ? "" : "s"} registrado${laudos.length === 1 ? "" : "s"}.`}
           </p>
         </div>
-        <Button
-          onClick={() => router.push(`/pacientes/${pacienteId}/laudo`)}
-          size="sm"
-          className="gap-2 bg-cyan-700 hover:bg-cyan-800 text-white"
-        >
-          <Plus className="size-4" />
-          Novo laudo
-        </Button>
+        {podeLaudar ? (
+          <Button
+            onClick={() => router.push(`/pacientes/${pacienteId}/laudo`)}
+            size="sm"
+            className="gap-2 bg-cyan-700 hover:bg-cyan-800 text-white"
+          >
+            <Plus className="size-4" />
+            Novo laudo
+          </Button>
+        ) : null}
       </div>
 
       {laudos.length === 0 ? (
@@ -269,27 +273,33 @@ export function PacienteLaudos({ paciente }: Props) {
                         <Printer className="size-3.5" />
                         PDF
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => router.push(`/laudos/${laudo.id}/editar`)}
-                        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs text-slate-500 transition-colors hover:bg-cyan-50 hover:text-cyan-700"
-                        aria-label="Editar laudo"
-                        title="Editar laudo"
-                      >
-                        <Pencil className="size-3.5" />
-                        Editar
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setConfirmandoId(laudo.id)}
-                        disabled={isPending}
-                        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs text-slate-500 transition-colors hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
-                        aria-label="Excluir laudo"
-                        title="Excluir laudo"
-                      >
-                        <Trash2 className="size-3.5" />
-                        Excluir
-                      </button>
+                      {podeLaudar ? (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            router.push(`/laudos/${laudo.id}/editar`)
+                          }
+                          className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs text-slate-500 transition-colors hover:bg-cyan-50 hover:text-cyan-700"
+                          aria-label="Editar laudo"
+                          title="Editar laudo"
+                        >
+                          <Pencil className="size-3.5" />
+                          Editar
+                        </button>
+                      ) : null}
+                      {podeExcluirLaudo ? (
+                        <button
+                          type="button"
+                          onClick={() => setConfirmandoId(laudo.id)}
+                          disabled={isPending}
+                          className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs text-slate-500 transition-colors hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+                          aria-label="Excluir laudo"
+                          title="Excluir laudo"
+                        >
+                          <Trash2 className="size-3.5" />
+                          Excluir
+                        </button>
+                      ) : null}
                     </>
                   )}
                 </div>

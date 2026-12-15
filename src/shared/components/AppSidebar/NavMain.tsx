@@ -41,7 +41,9 @@ export function NavMain({
     <TooltipProvider>
       <SidebarMenu>
       {items.map((item) => {
-        const isActive = pathname === item.href;
+        // Mantém o item ativo nas páginas filhas (ex.: /pacientes/123/editar).
+        const isActive =
+          pathname === item.href || pathname.startsWith(`${item.href}/`);
         const requiredModule = item.moduleId
           ? clinicalModules[item.moduleId]
           : null;
@@ -62,7 +64,14 @@ export function NavMain({
                 "text-slate-300 opacity-70 hover:bg-slate-50 hover:text-slate-500",
             )}
           >
-            <Link href={item.href} aria-disabled={isUnavailable}>
+            <Link
+              href={item.href}
+              aria-disabled={isUnavailable}
+              aria-current={isActive ? "page" : undefined}
+              onClick={(event) => {
+                if (isUnavailable) event.preventDefault();
+              }}
+            >
               <item.icon className="w-4 h-4" />
               <span>{item.title}</span>
               {isUnavailable ? (
