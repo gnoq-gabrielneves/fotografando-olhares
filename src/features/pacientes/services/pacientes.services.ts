@@ -5,7 +5,6 @@ import {
   withOrganizationId,
 } from "@/shared/lib/organization/scope";
 import { createClient } from "@/shared/lib/supabase/client";
-import { statusAposLaudo } from "@/features/laudos/lib/laudo-clinico";
 import {
   ClassificacaoRDOlho,
   CondutaLaudo,
@@ -18,6 +17,7 @@ import {
   RD_POSITIVE_RESULTS,
   RESULTADO_FILTRO_COM_RD,
 } from "@/shared/lib/clinical/rules";
+import { orIlikeContains } from "@/shared/lib/supabase/filters";
 
 export type FiltrosPacientes = {
   busca?: string;
@@ -73,7 +73,12 @@ export async function getPacientes(filtros: FiltrosPacientes = {}): Promise<{
   }
 
   if (busca) {
-    query = query.or(`nome_completo.ilike.%${busca}%,cpf_cns.ilike.%${busca}%`);
+    query = query.or(
+      [
+        orIlikeContains("nome_completo", busca),
+        orIlikeContains("cpf_cns", busca),
+      ].join(","),
+    );
   }
 
   if (data_inicio) {
@@ -261,17 +266,8 @@ export async function criarLaudo(input: NovoLaudoInput) {
 
   if (error) throw new Error(error.message);
 
-  let pacienteQuery = supabase
-    .from("pacientes")
-    .update({ status_operacional: statusAposLaudo(input.conduta ?? null) })
-    .eq("id", input.paciente_id);
-
-  if (organizationId) {
-    pacienteQuery = pacienteQuery.eq("organization_id", organizationId);
-  }
-
-  const { error: pacienteError } = await pacienteQuery;
-  if (pacienteError) throw new Error(pacienteError.message);
+  // O status do paciente (Laudado/Encaminhado) e a liberação da reserva da
+  // fila são aplicados pelo trigger apply_laudo_to_paciente no banco.
 
   await logActivity({
     user_id: user.id,

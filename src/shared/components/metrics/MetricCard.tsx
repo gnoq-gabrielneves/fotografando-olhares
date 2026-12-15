@@ -13,10 +13,10 @@ const toneStyles: Record<
   }
 > = {
   cyan: {
-    icon: "text-cyan-600",
+    icon: "text-cyan-700",
     iconBox: "border-cyan-100 bg-cyan-50",
     accent: "border-l-cyan-400",
-    pulse: "bg-cyan-600",
+    pulse: "bg-cyan-700",
   },
   violet: {
     icon: "text-violet-600",
@@ -100,7 +100,7 @@ export function MetricCard({
             ) : null}
           </div>
           {sublabel ? (
-            <p className="mt-1.5 text-xs text-slate-400">{sublabel}</p>
+            <p className="mt-1.5 text-xs text-slate-500">{sublabel}</p>
           ) : null}
         </>
       )}

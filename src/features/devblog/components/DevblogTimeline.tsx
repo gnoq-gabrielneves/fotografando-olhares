@@ -13,8 +13,8 @@ export function DevblogTimeline() {
               key={stat.label}
               className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-colors hover:border-slate-300"
             >
-              <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-slate-400">
-                <Icon className="size-4 text-cyan-600" />
+              <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-slate-500">
+                <Icon className="size-4 text-cyan-700" />
                 {stat.label}
               </div>
               <p className="mt-3 text-2xl font-semibold text-slate-900">
@@ -30,7 +30,7 @@ export function DevblogTimeline() {
           <h2 className="text-sm font-semibold text-slate-800">
             Histórico de mudanças
           </h2>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-slate-500">
             Registro interno das entregas relevantes do sistema.
           </p>
         </div>

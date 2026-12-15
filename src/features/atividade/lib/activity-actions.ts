@@ -1,6 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import {
   Activity,
+  Download,
   FileMinus,
   FilePlus,
   FileText,
@@ -32,13 +33,13 @@ const TONES = {
     text: "text-slate-600",
   },
   cyan: {
-    color: "text-cyan-600",
+    color: "text-cyan-700",
     bg: "bg-cyan-50",
     border: "border-cyan-200",
     text: "text-cyan-700",
   },
   red: {
-    color: "text-red-500",
+    color: "text-red-600",
     bg: "bg-red-50",
     border: "border-red-200",
     text: "text-red-700",
@@ -50,7 +51,7 @@ const TONES = {
     text: "text-violet-700",
   },
   emerald: {
-    color: "text-emerald-600",
+    color: "text-emerald-700",
     bg: "bg-emerald-50",
     border: "border-emerald-200",
     text: "text-emerald-700",
@@ -79,6 +80,8 @@ export const activityActionConfig: Record<ActivityAction, ActivityActionConfig> 
     documento_criado: { icon: FileText, label: "Documento emitido", ...TONES.blue },
     documento_excluido: { icon: FileMinus, label: "Documento excluído", ...TONES.red },
     usuario_criado: { icon: UserPlus, label: "Usuário criado", ...TONES.emerald },
+    pacientes_exportados: { icon: Download, label: "Pacientes exportados", ...TONES.red },
+    laudos_exportados: { icon: Download, label: "Laudos exportados", ...TONES.red },
   };
 
 export const ACTIVITY_FILTER_ALL = "todos";

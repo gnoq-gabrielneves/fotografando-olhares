@@ -18,7 +18,7 @@ import {
   ResponsiveContainer,
   Tooltip,
 } from "recharts";
-import { getDistribuicaoResultados } from "../services/relatorios-services";
+import { getDistribuicaoResultados } from "@/shared/services/indicadores.services";
 
 export function RelatorioResultados() {
   const { data, isLoading } = useQuery({
@@ -33,7 +33,7 @@ export function RelatorioResultados() {
         {isLoading ? (
           <ChartLoading />
         ) : !data?.length ? (
-          <div className="h-64 flex items-center justify-center text-sm text-slate-400">
+          <div className="h-64 flex items-center justify-center text-sm text-slate-500">
             Nenhum laudo emitido
           </div>
         ) : (
@@ -96,7 +96,7 @@ export function RelatorioResultados() {
                     <span className="text-slate-800 font-semibold text-sm">
                       {item.value}
                     </span>
-                    <span className="text-slate-400 text-xs w-8 text-right">
+                    <span className="text-slate-500 text-xs w-8 text-right">
                       {item.percentual}%
                     </span>
                   </div>

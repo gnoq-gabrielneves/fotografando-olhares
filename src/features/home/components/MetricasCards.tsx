@@ -8,7 +8,7 @@ import { AlertTriangle, Clock, FileText, Users } from "lucide-react";
 import type { ElementType } from "react";
 import { useRouter } from "next/navigation";
 import { RESULTADO_FILTRO_COM_RD } from "@/shared/lib/clinical/rules";
-import { getMetricas } from "../queries/queries-home";
+import { getResumoGeral } from "@/shared/services/indicadores.services";
 import { SkeletonCards } from "./SkeletonCards";
 
 const cards = [
@@ -28,7 +28,7 @@ const cards = [
     moduleId: "oftalmo",
   },
   {
-    key: "totalSemLaudo",
+    key: "totalPendentes",
     label: "Pendentes de laudo",
     icon: Clock,
     tone: "amber",
@@ -46,7 +46,7 @@ const cards = [
     moduleId: "oftalmo",
   },
 ] satisfies {
-  key: "totalPacientes" | "totalLaudos" | "totalSemLaudo" | "totalComRD";
+  key: "totalPacientes" | "totalLaudos" | "totalPendentes" | "totalComRD";
   label: string;
   icon: ElementType;
   tone: "cyan" | "violet" | "amber" | "red";
@@ -61,7 +61,7 @@ export function MetricasCards() {
     useEnabledClinicalModule("oftalmo");
   const { data, isLoading } = useQuery({
     queryKey: queryKeys.home.metricas,
-    queryFn: getMetricas,
+    queryFn: getResumoGeral,
   });
 
   if (isLoading || isLoadingModules) return <SkeletonCards />;

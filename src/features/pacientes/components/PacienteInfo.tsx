@@ -83,7 +83,7 @@ function InfoGrid({ items }: { items: InfoItem[] }) {
           key={item.label}
           className="rounded-lg border border-slate-100 bg-slate-50 px-3 py-2"
         >
-          <dt className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
+          <dt className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
             {item.label}
           </dt>
           <dd className="mt-1 text-sm font-medium text-slate-800">

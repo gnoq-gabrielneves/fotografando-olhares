@@ -14,7 +14,7 @@ export default function NotFound() {
       <div className="relative text-center space-y-6">
         {/* Ícone */}
         <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-cyan-50 border border-cyan-100">
-          <Eye className="w-10 h-10 text-cyan-600" />
+          <Eye className="w-10 h-10 text-cyan-700" />
         </div>
 
         {/* Texto */}
@@ -31,14 +31,14 @@ export default function NotFound() {
         {/* Botão voltar */}
         <Link
           href="/home"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-medium transition-colors"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-cyan-700 hover:bg-cyan-800 text-white text-sm font-medium transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           Voltar para o início
         </Link>
 
         {/* Footer */}
-        <p className="text-center text-slate-400 text-xs mt-6">
+        <p className="text-center text-slate-500 text-xs mt-6">
           ©2026 · Gabriel Neves
         </p>
       </div>

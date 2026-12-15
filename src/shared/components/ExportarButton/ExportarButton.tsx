@@ -13,9 +13,16 @@ import {
   exportarLaudos,
   exportarPacientes,
 } from "@/shared/lib/excel-export/excel-export";
+import { useProfile } from "@/shared/hooks/use-profile";
+import { logActivity } from "@/shared/lib/activity/log-activity";
+import { getCurrentOrganizationId } from "@/shared/lib/organization/current-client";
 import { Download, Loader2 } from "lucide-react";
-import { useState } from "react";
 import { toast } from "sonner";
+import { useState } from "react";
+
+// A planilha leva dados pessoais e de saúde (nome, CPF/CNS, resultado), então
+// só administradores exportam e toda exportação fica no log de atividade.
+const ROLES_QUE_EXPORTAM = ["admin", "developer"];
 
 type TipoExportacao = "pacientes" | "laudos";
 
@@ -34,24 +41,32 @@ type Props = {
 
 export function ExportarButton({ tipos = ["pacientes", "laudos"] }: Props) {
   const [isLoading, setIsLoading] = useState(false);
+  const { user, profile } = useProfile();
+
+  if (!user || !profile || !ROLES_QUE_EXPORTAM.includes(profile.role)) {
+    return null;
+  }
 
   async function handleExportar(tipo: TipoExportacao) {
+    if (!user) return;
     setIsLoading(true);
     try {
-      if (tipo === "pacientes") {
-        await exportarPacientes(await getTodosPacientes());
-      } else {
-        await exportarLaudos(await getTodosLaudos());
-      }
-      toast.success(
+      const total =
         tipo === "pacientes"
-          ? "Planilha de pacientes gerada."
-          : "Planilha de laudos gerada.",
-      );
+          ? await exportar(getTodosPacientes, exportarPacientes)
+          : await exportar(getTodosLaudos, exportarLaudos);
+
+      await logActivity({
+        user_id: user.id,
+        action: tipo === "pacientes" ? "pacientes_exportados" : "laudos_exportados",
+        entity_type: tipo,
+        description: `Exportou ${total} ${tipo} para planilha`,
+        organization_id: await getCurrentOrganizationId(),
+      });
+      toast.success(`Planilha gerada com ${total} ${tipo}.`);
     } catch (error) {
-      toast.error("Não foi possível exportar", {
-        description:
-          error instanceof Error ? error.message : "Tente novamente.",
+      toast.error("Erro ao exportar", {
+        description: error instanceof Error ? error.message : undefined,
       });
     } finally {
       setIsLoading(false);
@@ -97,11 +112,20 @@ export function ExportarButton({ tipos = ["pacientes", "laudos"] }: Props) {
             onClick={() => handleExportar(tipo)}
             className="gap-2 cursor-pointer hover:bg-slate-100 focus:bg-slate-100"
           >
-            <Download className="w-4 h-4 text-slate-400" />
+            <Download className="w-4 h-4 text-slate-500" />
             {rotulos[tipo]}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>
     </DropdownMenu>
   );
+}
+
+async function exportar<Row>(
+  buscar: () => Promise<Row[]>,
+  gerarPlanilha: (rows: Row[]) => Promise<void>,
+) {
+  const rows = await buscar();
+  await gerarPlanilha(rows);
+  return rows.length;
 }

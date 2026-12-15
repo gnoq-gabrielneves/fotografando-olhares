@@ -13,12 +13,12 @@ import {
   ResponsiveContainer,
   Tooltip,
 } from "recharts";
-import { getDistribuicaoRD } from "../queries/queries-home";
+import { getDistribuicaoResultados } from "@/shared/services/indicadores.services";
 
 export function GraficoRD() {
   const { data, isLoading } = useQuery({
     queryKey: queryKeys.home.distribuicaoRD,
-    queryFn: getDistribuicaoRD,
+    queryFn: getDistribuicaoResultados,
   });
 
   return (
@@ -26,7 +26,7 @@ export function GraficoRD() {
       {isLoading ? (
         <ChartLoading />
       ) : !data?.length ? (
-        <div className="h-64 flex items-center justify-center text-sm text-slate-400">
+        <div className="h-64 flex items-center justify-center text-sm text-slate-500">
           Nenhum laudo emitido
         </div>
       ) : (

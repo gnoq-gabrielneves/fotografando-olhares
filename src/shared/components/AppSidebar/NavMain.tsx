@@ -58,10 +58,10 @@ export function NavMain({
             isActive={isActive}
             className={cn(
               isActive
-                ? "bg-cyan-50 text-cyan-600 hover:bg-cyan-50 hover:text-cyan-600"
+                ? "bg-cyan-50 text-cyan-700 hover:bg-cyan-50 hover:text-cyan-800"
                 : "text-slate-600 hover:text-slate-900 hover:bg-slate-100",
               isUnavailable &&
-                "text-slate-300 opacity-70 hover:bg-slate-50 hover:text-slate-400",
+                "text-slate-300 opacity-70 hover:bg-slate-50 hover:text-slate-500",
             )}
           >
             <Link

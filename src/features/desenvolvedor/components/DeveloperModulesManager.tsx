@@ -179,7 +179,7 @@ export function DeveloperModulesManager() {
                     <span className="block truncate text-sm font-semibold text-slate-800">
                       {formatDisplayTextOrDash(organization.name)}
                     </span>
-                    <span className="block truncate text-xs text-slate-400">
+                    <span className="block truncate text-xs text-slate-500">
                       {organization.slug}
                     </span>
                   </span>
@@ -218,7 +218,7 @@ export function DeveloperModulesManager() {
                               <p className="text-sm font-medium text-slate-800">
                                 {clinicalModule.name}
                               </p>
-                              <p className="text-xs text-slate-400">
+                              <p className="text-xs text-slate-500">
                                 {clinicalModule.specialty}
                               </p>
                             </div>
@@ -244,7 +244,7 @@ export function DeveloperModulesManager() {
                             className={
                               enabled
                                 ? "h-8 w-full border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
-                                : "h-8 w-full bg-cyan-600 text-white hover:bg-cyan-500"
+                                : "h-8 w-full bg-cyan-700 text-white hover:bg-cyan-800"
                             }
                           >
                             {isPending && currentToggle ? (

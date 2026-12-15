@@ -14,8 +14,8 @@ type EmptyStateProps = {
 };
 
 const toneStyles: Record<EmptyStateTone, string> = {
-  neutral: "border-slate-200 bg-white text-slate-400",
-  danger: "border-red-200 bg-red-50 text-red-500",
+  neutral: "border-slate-200 bg-white text-slate-500",
+  danger: "border-red-200 bg-red-50 text-red-600",
 };
 
 export function EmptyState({
@@ -41,7 +41,7 @@ export function EmptyState({
       </div>
       <p className="text-sm font-medium text-slate-700">{title}</p>
       {description ? (
-        <p className="mt-1 max-w-md text-sm text-slate-400">{description}</p>
+        <p className="mt-1 max-w-md text-sm text-slate-500">{description}</p>
       ) : null}
       {action ? <div className="mt-4">{action}</div> : null}
     </div>

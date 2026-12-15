@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useAtualizarPerfil } from "../hooks/use-atualizar-perfil";
 
 const inputClass =
-  "bg-white border-slate-200 text-slate-800 placeholder:text-slate-400 focus-visible:ring-cyan-500 h-10";
+  "bg-white border-slate-200 text-slate-800 placeholder:text-slate-500 focus-visible:ring-cyan-500 h-10";
 const labelClass = "text-slate-600 text-xs mb-1.5 block";
 
 export function PerfilSenha() {
@@ -41,13 +41,14 @@ export function PerfilSenha() {
 
   return (
     <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
-      <h2 className="text-xs font-medium text-cyan-600 uppercase tracking-wider mb-6">
+      <h2 className="text-xs font-medium text-cyan-700 uppercase tracking-wider mb-6">
         Segurança
       </h2>
       <form onSubmit={onSubmit} className="space-y-4">
         <div className="space-y-1.5">
-          <label className={labelClass}>Nova senha</label>
+          <label htmlFor="perfil-senha-nova-senha" className={labelClass}>Nova senha</label>
           <Input
+            id="perfil-senha-nova-senha"
             value={senha}
             onChange={(e) => {
               setSenha(e.target.value);
@@ -60,8 +61,9 @@ export function PerfilSenha() {
         </div>
 
         <div className="space-y-1.5">
-          <label className={labelClass}>Confirmar nova senha</label>
+          <label htmlFor="perfil-senha-confirmar-nova-senha" className={labelClass}>Confirmar nova senha</label>
           <Input
+            id="perfil-senha-confirmar-nova-senha"
             value={confirmar}
             onChange={(e) => {
               setConfirmar(e.target.value);
@@ -71,13 +73,13 @@ export function PerfilSenha() {
             placeholder="Repita a senha"
             className={inputClass}
           />
-          {erro && <p className="text-red-500 text-xs mt-1">{erro}</p>}
+          {erro && <p className="text-red-600 text-xs mt-1">{erro}</p>}
         </div>
 
         <Button
           type="submit"
           disabled={isPending || !isDirty}
-          className="w-full h-10 bg-cyan-600 hover:bg-cyan-500 text-white font-medium"
+          className="w-full h-10 bg-cyan-700 hover:bg-cyan-800 text-white font-medium"
         >
           {isPending ? (
             <>
@@ -88,7 +90,7 @@ export function PerfilSenha() {
             "Alterar senha"
           )}
         </Button>
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-slate-500">
           {isPending
             ? "Atualizando senha..."
             : isDirty

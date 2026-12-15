@@ -17,7 +17,7 @@ export function RoleGate({ allowedRoles, children }: RoleGateProps) {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-[320px] items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-400 shadow-sm">
+      <div className="flex min-h-[320px] items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 shadow-sm">
         <Loader2 className="mr-2 h-4 w-4 animate-spin" />
         Verificando permissões...
       </div>
@@ -29,7 +29,7 @@ export function RoleGate({ allowedRoles, children }: RoleGateProps) {
       <EmptyState
         icon={LockKeyhole}
         title="Acesso restrito"
-        description="Essa área está disponível apenas para administradores da organização."
+        description="Seu perfil não tem acesso a esta área. Fale com um administrador da organização se precisar."
         className="min-h-[320px]"
       />
     );

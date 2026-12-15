@@ -101,7 +101,7 @@
   --sidebar-border: theme("colors.slate.200");
   --sidebar-accent: theme("colors.slate.100");
   --sidebar-accent-foreground: theme("colors.slate.900");
-  --sidebar-primary: theme("colors.cyan.600");
+  --sidebar-primary: theme("colors.cyan.700");
   --sidebar-primary-foreground: theme("colors.white");
   --sidebar-ring: theme("colors.cyan.500");
 

@@ -39,7 +39,7 @@ export function AtividadeFeed() {
   return (
     <div className="bg-white border border-slate-200 rounded-xl shadow-sm flex flex-col h-full">
       <div className="flex items-center gap-2 px-6 py-4 border-b border-slate-100">
-        <Activity className="w-4 h-4 text-slate-400" />
+        <Activity className="w-4 h-4 text-slate-500" />
         <h2 className="text-sm font-medium text-slate-700">Atividade recente</h2>
       </div>
 
@@ -98,7 +98,7 @@ export function AtividadeFeed() {
                       <span className="font-medium">{nome}</span>{" "}
                       {log.description}
                     </p>
-                    <p className="text-xs text-slate-400 mt-0.5">
+                    <p className="text-xs text-slate-500 mt-0.5">
                       {tempoRelativo(log.created_at)}
                     </p>
                   </div>

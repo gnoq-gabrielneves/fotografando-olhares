@@ -2,7 +2,6 @@ import { addMonths, format, parseISO } from "date-fns";
 import type {
   ClassificacaoRDOlho,
   CondutaLaudo,
-  PacienteStatusOperacional,
   ResultadoRD,
 } from "@/shared/types";
 
@@ -123,15 +122,4 @@ export function calcularRetorno(
     addMonths(parseISO(dataLaudoIso), MESES_ATE_RETORNO[conduta]),
     "yyyy-MM-dd",
   );
-}
-
-export function isCondutaDeEncaminhamento(conduta: CondutaLaudo | null) {
-  return conduta === "encaminhar_eletivo" || conduta === "encaminhar_urgente";
-}
-
-/** Status da esteira que o paciente assume depois de laudado. */
-export function statusAposLaudo(
-  conduta: CondutaLaudo | null,
-): PacienteStatusOperacional {
-  return isCondutaDeEncaminhamento(conduta) ? "encaminhado" : "laudado";
 }

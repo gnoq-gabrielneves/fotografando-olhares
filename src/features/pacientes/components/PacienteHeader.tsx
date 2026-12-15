@@ -84,8 +84,8 @@ function SummaryItem({
 }) {
   return (
     <div className="rounded-lg border border-slate-200 bg-white px-4 py-3 shadow-sm transition-colors hover:border-slate-300">
-      <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-slate-400">
-        <Icon className="size-3.5 text-cyan-600" />
+      <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-slate-500">
+        <Icon className="size-3.5 text-cyan-700" />
         {label}
       </div>
       <div className="mt-2 text-sm font-semibold text-slate-800">{value}</div>
@@ -135,7 +135,7 @@ export function PacienteHeader({ paciente, hasOftalmo }: Props) {
     <div className="space-y-4 animate-in fade-in-0 slide-in-from-top-1">
       <button
         onClick={() => router.push(getPacientesReturnUrl())}
-        className="flex items-center gap-1.5 text-slate-400 hover:text-slate-600 text-sm transition-colors"
+        className="flex items-center gap-1.5 text-slate-500 hover:text-slate-600 text-sm transition-colors"
       >
         <ArrowLeft className="w-4 h-4" />
         Voltar para pacientes
@@ -157,7 +157,9 @@ export function PacienteHeader({ paciente, hasOftalmo }: Props) {
               <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500">
                 <span>{sexoLabel(paciente.sexo)}</span>
                 {idade ? <span>{idade} anos</span> : null}
-                <span>Cadastro em {formatarData(paciente.created_at)}</span>
+                <span>
+                  Cadastro em {formatarData(paciente.created_at)}
+                </span>
               </div>
             </div>
           </div>
@@ -169,7 +171,7 @@ export function PacienteHeader({ paciente, hasOftalmo }: Props) {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="gap-2 bg-transparent border-red-200 text-red-500 hover:bg-red-50 hover:text-red-600 hover:border-red-300"
+                    className="gap-2 bg-transparent border-red-200 text-red-600 hover:bg-red-50 hover:text-red-600 hover:border-red-300"
                   >
                     <Trash2 className="w-4 h-4" />
                     Excluir
@@ -177,7 +179,7 @@ export function PacienteHeader({ paciente, hasOftalmo }: Props) {
                 </AlertDialogTrigger>
                 <AlertDialogContent className="bg-white border-slate-200 !max-w-xs w-[calc(100%-2rem)] p-6 rounded-xl">
                   <div className="flex items-center justify-center w-12 h-12 rounded-full bg-red-50 border border-red-200 mx-auto mb-4">
-                    <Trash2 className="w-5 h-5 text-red-500" />
+                    <Trash2 className="w-5 h-5 text-red-600" />
                   </div>
                   <AlertDialogHeader className="text-center space-y-1">
                     <AlertDialogTitle className="text-slate-800 text-base">
@@ -223,7 +225,7 @@ export function PacienteHeader({ paciente, hasOftalmo }: Props) {
               <Button
                 onClick={() => router.push(`/pacientes/${paciente.id}/laudo`)}
                 size="sm"
-                className="gap-2 bg-cyan-600 hover:bg-cyan-500 text-white"
+                className="gap-2 bg-cyan-700 hover:bg-cyan-800 text-white"
               >
                 <FileText className="w-4 h-4" />
                 Novo laudo

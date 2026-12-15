@@ -35,4 +35,6 @@ Prefer these helpers over repeating the same code in each service:
 
 Server-only modules start with `import "server-only"`. Use `"use server"` only in files whose exports are server actions called from the client.
 
-Supabase/PostgREST returns at most 1000 rows per request. For totals, use `{ count: "exact", head: true }` instead of downloading rows and counting in JS.
+Supabase/PostgREST returns at most 1000 rows per request. For totals, use `{ count: "exact", head: true }` instead of downloading rows and counting in JS. When rows are really needed (distributions, charts), page through them with `fetchAllRows` (`shared/lib/supabase/fetch-all.ts`) and aggregate with `countBy` / `countByMonth` (`shared/lib/aggregate.ts`).
+
+Indicators shown both on the home page and in reports live in `shared/services/indicadores.services.ts`.
