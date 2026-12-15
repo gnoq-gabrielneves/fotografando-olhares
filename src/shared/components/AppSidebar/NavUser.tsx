@@ -18,7 +18,7 @@ import {
 import { useProfile } from "@/shared/hooks/use-profile";
 import { formatDisplayTextOrDash } from "@/shared/lib/format/text";
 import { signOut } from "@/shared/services/auth";
-import { BadgeCheck, ChevronsUpDown, LogOut } from "lucide-react";
+import { BadgeCheck, ChevronsUpDown, LogOut, ShieldCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 export function NavUser() {
@@ -109,6 +109,14 @@ export function NavUser() {
             >
               <BadgeCheck className="w-4 h-4 text-slate-500" />
               Meu perfil
+            </DropdownMenuItem>
+
+            <DropdownMenuItem
+              onClick={() => router.push("/privacidade")}
+              className="gap-2 cursor-pointer hover:bg-slate-100 focus:bg-slate-100 text-slate-700"
+            >
+              <ShieldCheck className="w-4 h-4 text-slate-500" />
+              Política de privacidade
             </DropdownMenuItem>
 
             <DropdownMenuSeparator className="bg-slate-100" />

@@ -42,7 +42,12 @@ export async function proxy(request: NextRequest) {
     error: authError,
   } = await supabase.auth.getUser();
 
-  const publicRoutes = ["/login", "/esqueci-senha", "/atualizar-senha"];
+  const publicRoutes = [
+    "/login",
+    "/esqueci-senha",
+    "/atualizar-senha",
+    "/privacidade",
+  ];
   const isPublicRoute = publicRoutes.some((route) =>
     request.nextUrl.pathname.startsWith(route),
   );
