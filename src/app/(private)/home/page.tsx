@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FilaAtrasadosAlerta } from "@/features/fila/components/FilaAtrasadosAlerta";
 import { AtividadeFeed } from "@/features/atividade/components/AtividadeFeed";
 import { GraficoRD } from "@/features/home/components/GraficoRd";
 import { HomeGreeting } from "@/features/home/components/HomeGreeting";
@@ -15,6 +16,9 @@ export default function HomePage() {
   return (
     <div className="space-y-6">
       <HomeGreeting />
+      <ModuleGate moduleId="oftalmo" fallback="hidden">
+        <FilaAtrasadosAlerta />
+      </ModuleGate>
       <MetricasCards />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">

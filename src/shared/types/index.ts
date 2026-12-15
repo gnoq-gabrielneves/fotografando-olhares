@@ -43,6 +43,7 @@ export type ClinicalSettings = {
   clinic_city: string | null;
   physician_name: string | null;
   physician_crm: string | null;
+  prazo_laudo_dias: number;
   created_at: string;
   updated_at: string;
 };
@@ -121,6 +122,8 @@ export type Paciente = {
   outras_obs: string | null;
   extensionista_id: string | null;
   status_operacional: PacienteStatusOperacional;
+  laudo_reservado_por: string | null;
+  laudo_reservado_em: string | null;
   organization_id?: string;
   created_at: string;
   updated_at: string;

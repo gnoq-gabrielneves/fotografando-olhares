@@ -49,6 +49,8 @@ type EditadoManualmente = Record<CamposSugeridos, boolean>;
 type Props = {
   pacienteId: string;
   laudo?: LaudoDetalhe;
+  /** Para onde voltar depois de salvar ou cancelar. Padrão: página do paciente. */
+  returnTo?: string;
 };
 
 const resultados: { value: ResultadoRD; activeClass: string }[] = [
@@ -127,7 +129,8 @@ function camposAlterados(form: FormData, inicial: FormData) {
   );
 }
 
-export function LaudoForm({ pacienteId, laudo }: Props) {
+export function LaudoForm({ pacienteId, laudo, returnTo }: Props) {
+  const voltarPara = returnTo ?? `/pacientes/${pacienteId}`;
   const router = useRouter();
   const queryClient = useQueryClient();
   const isEditing = Boolean(laudo);
@@ -166,6 +169,7 @@ export function LaudoForm({ pacienteId, laudo }: Props) {
           queryKey: queryKeys.laudos.byPaciente(pacienteId),
         }),
         queryClient.invalidateQueries({ queryKey: queryKeys.laudos.all }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.fila.all }),
         laudo
           ? queryClient.invalidateQueries({
               queryKey: queryKeys.laudos.byId(laudo.id),
@@ -188,7 +192,7 @@ export function LaudoForm({ pacienteId, laudo }: Props) {
           ? "Laudo atualizado com sucesso!"
           : "Laudo registrado com sucesso!",
       );
-      router.push(`/pacientes/${pacienteId}`);
+      router.push(voltarPara);
     },
     onError: (error) => {
       toast.error(isEditing ? "Erro ao atualizar laudo" : "Erro ao registrar laudo", {
@@ -470,7 +474,7 @@ export function LaudoForm({ pacienteId, laudo }: Props) {
         <Button
           type="button"
           variant="outline"
-          onClick={() => router.push(`/pacientes/${pacienteId}`)}
+          onClick={() => router.push(voltarPara)}
           className="flex-1 h-11 bg-transparent border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-800"
         >
           Cancelar
