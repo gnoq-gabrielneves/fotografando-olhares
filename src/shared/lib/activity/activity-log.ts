@@ -13,6 +13,8 @@ export const ACTIVITY_ACTIONS = [
   "documento_criado",
   "documento_excluido",
   "usuario_criado",
+  "pacientes_exportados",
+  "laudos_exportados",
 ] as const;
 
 export type ActivityAction = (typeof ACTIVITY_ACTIONS)[number];

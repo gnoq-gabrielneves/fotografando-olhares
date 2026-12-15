@@ -2,6 +2,7 @@ import { createClient } from "@/shared/lib/supabase/client";
 import { getOrganizationOverrideId } from "@/shared/lib/organization/current-client";
 import { getOrganizationIdFromRecord } from "@/shared/lib/organization/scope";
 import { FiltrosLaudos, LaudoTabela } from "../laudo-types";
+import { escapeLikePattern } from "@/shared/lib/supabase/filters";
 
 export async function getLaudos(filtros: FiltrosLaudos = {}): Promise<{
   data: LaudoTabela[];
@@ -42,7 +43,7 @@ export async function getLaudos(filtros: FiltrosLaudos = {}): Promise<{
     let pacientesQuery = supabase
       .from("pacientes")
       .select("id")
-      .ilike("nome_completo", `%${busca}%`);
+      .ilike("nome_completo", `%${escapeLikePattern(busca)}%`);
 
     if (organizationId) {
       pacientesQuery = pacientesQuery.eq("organization_id", organizationId);

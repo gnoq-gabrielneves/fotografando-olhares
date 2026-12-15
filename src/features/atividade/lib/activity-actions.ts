@@ -1,6 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import {
   Activity,
+  Download,
   FileMinus,
   FilePlus,
   FileText,
@@ -79,6 +80,8 @@ export const activityActionConfig: Record<ActivityAction, ActivityActionConfig> 
     documento_criado: { icon: FileText, label: "Documento emitido", ...TONES.blue },
     documento_excluido: { icon: FileMinus, label: "Documento excluído", ...TONES.red },
     usuario_criado: { icon: UserPlus, label: "Usuário criado", ...TONES.emerald },
+    pacientes_exportados: { icon: Download, label: "Pacientes exportados", ...TONES.red },
+    laudos_exportados: { icon: Download, label: "Laudos exportados", ...TONES.red },
   };
 
 export const ACTIVITY_FILTER_ALL = "todos";

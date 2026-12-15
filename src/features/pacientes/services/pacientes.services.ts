@@ -13,6 +13,7 @@ import {
   ResultadoRD,
 } from "@/shared/types";
 import { NovoPacienteInput } from "../pacientes.types";
+import { orIlikeContains } from "@/shared/lib/supabase/filters";
 
 export type FiltrosPacientes = {
   busca?: string;
@@ -68,7 +69,12 @@ export async function getPacientes(filtros: FiltrosPacientes = {}): Promise<{
   }
 
   if (busca) {
-    query = query.or(`nome_completo.ilike.%${busca}%,cpf_cns.ilike.%${busca}%`);
+    query = query.or(
+      [
+        orIlikeContains("nome_completo", busca),
+        orIlikeContains("cpf_cns", busca),
+      ].join(","),
+    );
   }
 
   if (data_inicio) {
