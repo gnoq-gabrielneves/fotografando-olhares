@@ -18,7 +18,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { getDistribuicaoPorLocal } from "../services/relatorios-services";
+import { getDistribuicaoPorLocal } from "@/shared/services/indicadores.services";
 
 export function RelatorioLocais() {
   const { data, isLoading } = useQuery({

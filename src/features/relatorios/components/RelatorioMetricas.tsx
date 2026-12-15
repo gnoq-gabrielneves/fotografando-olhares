@@ -5,14 +5,14 @@ import { useEnabledClinicalModule } from "@/shared/hooks/use-enabled-clinical-mo
 import { queryKeys } from "@/shared/lib/query/keys";
 import { useQuery } from "@tanstack/react-query";
 import { AlertTriangle, Clock, FileText, Users } from "lucide-react";
-import { getRelatorioGeral } from "../services/relatorios-services";
+import { getResumoGeral } from "@/shared/services/indicadores.services";
 
 export function RelatorioMetricas() {
   const { isEnabled: hasOftalmo, isLoading: isLoadingModules } =
     useEnabledClinicalModule("oftalmo");
   const { data, isLoading } = useQuery({
     queryKey: queryKeys.relatorios.geral,
-    queryFn: getRelatorioGeral,
+    queryFn: getResumoGeral,
   });
 
   const taxa = data && data.totalPacientes > 0
