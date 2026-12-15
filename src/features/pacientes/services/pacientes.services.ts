@@ -14,6 +14,10 @@ import {
   ResultadoRD,
 } from "@/shared/types";
 import { NovoPacienteInput } from "../pacientes.types";
+import {
+  RD_POSITIVE_RESULTS,
+  RESULTADO_FILTRO_COM_RD,
+} from "@/shared/lib/clinical/rules";
 
 export type FiltrosPacientes = {
   busca?: string;
@@ -106,7 +110,12 @@ export async function getPacientes(filtros: FiltrosPacientes = {}): Promise<{
       const { data: laudosFiltrados } = await supabase
         .from("laudos")
         .select("paciente_id")
-        .eq("resultado_rd", resultado_rd)
+        .in(
+          "resultado_rd",
+          resultado_rd === RESULTADO_FILTRO_COM_RD
+            ? [...RD_POSITIVE_RESULTS]
+            : [resultado_rd],
+        )
         .match(organizationId ? { organization_id: organizationId } : {});
 
       const ids = laudosFiltrados?.map((l) => l.paciente_id) ?? [];

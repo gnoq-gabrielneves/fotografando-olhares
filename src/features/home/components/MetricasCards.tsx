@@ -7,6 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 import { AlertTriangle, Clock, FileText, Users } from "lucide-react";
 import type { ElementType } from "react";
 import { useRouter } from "next/navigation";
+import { RESULTADO_FILTRO_COM_RD } from "@/shared/lib/clinical/rules";
 import { getMetricas } from "../queries/queries-home";
 import { SkeletonCards } from "./SkeletonCards";
 
@@ -31,7 +32,7 @@ const cards = [
     label: "Pendentes de laudo",
     icon: Clock,
     tone: "amber",
-    href: "/pacientes",
+    href: "/pacientes?resultado=sem_laudo",
     urgent: true,
     moduleId: "oftalmo",
   },
@@ -40,7 +41,7 @@ const cards = [
     label: "Casos com RD",
     icon: AlertTriangle,
     tone: "red",
-    href: "/pacientes",
+    href: `/pacientes?resultado=${RESULTADO_FILTRO_COM_RD}`,
     urgent: true,
     moduleId: "oftalmo",
   },

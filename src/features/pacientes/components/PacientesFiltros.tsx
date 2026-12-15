@@ -16,6 +16,7 @@ import { format, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { CalendarDays, Search, X } from "lucide-react";
 import { PACIENTE_STATUS_OPERACIONAIS } from "@/shared/types";
+import { RESULTADO_FILTRO_COM_RD } from "@/shared/lib/clinical/rules";
 import { formatDisplayTextOrDash } from "@/shared/lib/format/text";
 import { getPacienteStatusLabel } from "@/shared/lib/utils/paciente-status";
 import { getLocaisAtendimento } from "../services/pacientes.services";
@@ -100,10 +101,11 @@ export function PacientesFiltros({
             <SelectContent position="popper">
               <SelectItem value="todos">Todos os resultados</SelectItem>
               <SelectItem value="sem_laudo">Sem laudo</SelectItem>
+              <SelectItem value={RESULTADO_FILTRO_COM_RD}>Com RD (qualquer grau)</SelectItem>
               <SelectItem value="Exame de retinografia normal">Normal</SelectItem>
               <SelectItem value="Retinopatia diabética não proliferativa">RD não proliferativa</SelectItem>
               <SelectItem value="Retinopatia diabética proliferativa">RD proliferativa</SelectItem>
-              <SelectItem value="Retinopatia hipertensiva">RD hipertensiva</SelectItem>
+              <SelectItem value="Retinopatia hipertensiva">Retinopatia hipertensiva</SelectItem>
               <SelectItem value="Outras alterações">Outras alterações</SelectItem>
               <SelectItem value="Qualidade da imagem ruim">Imagem ruim</SelectItem>
             </SelectContent>
